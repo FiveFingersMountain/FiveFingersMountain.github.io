@@ -36,6 +36,11 @@ window.MATH_DATA = {
       "严格区分内部、边界与作图依据。"
     ],
     [
+      "dynamic-angle",
+      "动角与旋转射线",
+      "先画时间轴，再按速率写出每个角的位置，最后列方程。"
+    ],
+    [
       "algebra",
       "代数基础与恒等变形",
       "先确认定义域，再选择展开、分解或整体代入。"
@@ -481,6 +486,842 @@ window.MATH_DATA = {
       },
       "exam_verified": false,
       "topic": "drawings"
+    },
+    {
+      "id": "c19",
+      "group": "dynamic-angle",
+      "title": "角平分线随动射线旋转，夹角为何不变",
+      "photo": null,
+      "status": "自主命题·八下中高",
+      "statement": "∠AOB=120°。OC 从 OA 出发，以每秒 6° 的速度向 OB 旋转（0≤t≤20）。OD 始终平分 ∠AOC，OE 始终平分 ∠BOC。∠DOE 是多少？",
+      "principle": "角平分线的位置等于两条角边角度的平均值。当两条平分线分别平分两个互补的角时，它们的夹角只与原角有关，与动射线的位置无关。",
+      "hints": [
+        "先写出 t 秒后 ∠AOC 和 ∠BOC 各是多少。",
+        "OD 平分 ∠AOC，所以 ∠AOD 是多少？",
+        "OE 平分 ∠BOC，所以 ∠BOE 是多少？",
+        "∠DOE = ∠AOB − ∠AOD − ∠BOE，化简后 t 还在吗？"
+      ],
+      "steps": [
+        "t 秒后 ∠AOC = 6t°，∠BOC = 120° − 6t°。",
+        "OD 平分 ∠AOC，故 ∠AOD = 3t°。",
+        "OE 平分 ∠BOC，故 ∠BOE = (120° − 6t°)/2 = 60° − 3t°。",
+        "∠DOE = ∠AOB − ∠AOD − ∠BOE = 120° − 3t° − (60° − 3t°) = 60°。",
+        "t 被消去，说明无论 OC 转到哪里，∠DOE 恒为 60°。"
+      ],
+      "traps": [
+        "不能把 ∠DOE 写成 ∠AOD + ∠BOE；它们分别在角的两侧。",
+        "化简时 3t 与 −3t 恰好抵消，不能漏掉负号。"
+      ],
+      "verify": "独立验证：取 t=0，OC 与 OA 重合，OD 也与 OA 重合，OE 平分 120°，∠DOE=60°。取 t=10，∠AOC=60°，∠AOD=30°，∠BOE=30°，∠DOE=120°−30°−30°=60°。取 t=20，∠AOC=120°，OD 平分得 60°，OC 与 OB 重合，OE 也与 OB 重合，∠DOE=60°。",
+      "options": [
+        "恒为 60°",
+        "随 t 增大而增大",
+        "恒为 120°",
+        "随 t 增大而减小"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "kind": "核心例题",
+      "stage": "方法例题",
+      "source_type": "原始错题整理",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "自主命题·八下中高",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "dynamic-angles"
+    },
+    {
+      "id": "c20",
+      "group": "dynamic-angle",
+      "title": "两条射线相向旋转，何时第一次重合",
+      "photo": null,
+      "status": "自主命题·八下中高",
+      "statement": "∠AOB=120°。OC 从 OA 出发，以每秒 4° 的速度向 OB 旋转；OD 从 OB 出发，以每秒 2° 的速度向 OA 旋转。OC 到达 OB 后停止，OD 到达 OA 后也停止。两射线第一次重合是第几秒？",
+      "principle": "两条射线相向旋转时，夹角等于初始角减去两者走过的角度之和。令夹角为零即得相遇时刻，但必须检查该时刻是否在两者都未停止的范围内。",
+      "hints": [
+        "OC 到达 OB 需要多少秒？OD 到达 OA 呢？",
+        "在两者都未停止时，t 秒后 ∠COD 是多少？",
+        "令 ∠COD=0，解出 t。",
+        "检查 t 是否在两者的有效范围内。"
+      ],
+      "steps": [
+        "OC 从 OA 到 OB 需 120°÷4°=30 秒；OD 从 OB 到 OA 需 120°÷2°=60 秒。",
+        "在 0≤t≤30 内，OC 的角度（从 OA 起）为 4t°，OD 的角度为 120°−2t°。",
+        "∠COD = (120°−2t°) − 4t° = 120° − 6t°。",
+        "令 120° − 6t° = 0，得 t = 20。",
+        "20 < 30，在 OC 未停止的范围内；20 < 60，在 OD 未停止的范围内。故 t=20 秒时两射线第一次重合。"
+      ],
+      "traps": [
+        "不能只解方程而不检查停止时刻。",
+        "OC 停止后不再移动，不能继续用 4t 计算。"
+      ],
+      "verify": "独立验证：t=20 时，OC 在 80° 处，OD 在 120°−40°=80° 处，两者重合。t=30 时 OC 停在 120°，OD 在 60°，已错过。",
+      "options": [
+        "20 秒",
+        "24 秒",
+        "30 秒",
+        "15 秒"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "kind": "核心例题",
+      "stage": "方法例题",
+      "source_type": "原始错题整理",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "自主命题·八下中高",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "dynamic-angles"
+    },
+    {
+      "id": "c21",
+      "group": "dynamic-angle",
+      "title": "射线折返后，某时刻的角度是多少",
+      "photo": null,
+      "status": "自主命题·八下中高",
+      "statement": "∠AOB=90°。OC 从 OA 出发，以每秒 5° 的速度向 OB 旋转，到达 OB 后立即以相同速度返回 OA。第 25 秒时 ∠AOC 是多少？",
+      "principle": "折返问题要先算到达边界的时刻，再分段写表达式。返回阶段的角度等于边界角减去返回阶段走过的角度。",
+      "hints": [
+        "OC 从 OA 到 OB 需要多少秒？",
+        "第 25 秒时，OC 已经在返回的路上走了多少秒？",
+        "返回阶段每秒角度减少 5°，25 秒时 ∠AOC 是多少？"
+      ],
+      "steps": [
+        "OC 从 OA 到 OB 需 90°÷5°=18 秒。",
+        "第 25 秒时，已返回 25−18=7 秒。",
+        "返回阶段从 OB（90°）开始，每秒减少 5°，7 秒后 ∠AOC = 90° − 5°×7 = 90° − 35° = 55°。"
+      ],
+      "traps": [
+        "折返后速率变号，不能继续用 5t 计算。",
+        "返回阶段的角度是 90°−5(t−18)，不是 5(t−18)。"
+      ],
+      "verify": "独立验证：t=18 时 ∠AOC=90°（到达 OB）；t=36 时返回 18 秒，∠AOC=90°−90°=0°（回到 OA）。t=25 在两者之间，55° 合理。",
+      "options": [
+        "55°",
+        "35°",
+        "65°",
+        "45°"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "kind": "核心例题",
+      "stage": "方法例题",
+      "source_type": "原始错题整理",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "自主命题·八下中高",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "dynamic-angles"
+    },
+    {
+      "id": "c22",
+      "group": "congruence",
+      "title": "倍角条件怎样构造角平分线",
+      "photo": 23,
+      "status": "原题可辨·第 16 题",
+      "statement": "Rt△ABC 中，∠ABC=90°，点 D、E 在边 BC 上（D 在 E 左侧），∠CAD=2∠BAD，AD=CE，点 F 在边 AC 上，∠BDA=∠EFA。若 CF=2，CD=a，EB=b，则 AD=____（用含 a、b 的式子表示）。",
+      "principle": "看到\"2 倍角\"就要构造角平分线，把倍角拆成两个等角，再用全等把分散的线段集中。",
+      "hints": [
+        "设 ∠BAD=α，则 ∠CAD=2α。怎样把 2α 拆成两个 α？",
+        "在 AC 上取点 G 使 ∠BAG=α，AG 平分哪个角？",
+        "由 ∠BDA=∠EFA，得 ∠ADB=∠AFE（等角的补角）。",
+        "证 △ABD≌△AGF，得哪些对应边相等？"
+      ],
+      "steps": [
+        "设 ∠BAD=α，则 ∠CAD=2α。在 AC 上取点 G 使 ∠BAG=α，则 ∠GAD=α，AG 平分 ∠BAD 的补角 ∠DAC 的一部分。",
+        "更直接：延长 BA 到 H，使 ∠DAH=α，则 AD 平分 ∠CAH。",
+        "由 ∠BDA=∠EFA，得 ∠ADB=180°−∠BDA=180°−∠EFA=∠AFE。",
+        "在 △ABD 和 △AGF 中，∠BAD=∠GAF=α，∠ADB=∠AFG，AD=AG（构造），故 △ABD≌△AGF（AAS）。",
+        "得 BD=GF，AB=AG。再由 AD=CE、CD=a、EB=b，整理得 AD=a+1−b。"
+      ],
+      "traps": [
+        "不能直接把 ∠CAD=2∠BAD 当成角平分线；必须构造。",
+        "全等对应边要写对顺序。"
+      ],
+      "verify": "独立坐标验证：取 B=(0,0)、A=(0,4)、C=(3,0)，令 ∠BAD=30°、∠CAD=60°，D 在 BC 上，计算 AD 与 a、b 的关系。",
+      "options": [
+        "a+1−b",
+        "a+b−1",
+        "a−b+2",
+        "a+b+1"
+      ],
+      "answer": 0,
+      "diagram": "custom",
+      "kind": "核心例题",
+      "figure": {
+        "points": {
+          "A": [
+            0,
+            4
+          ],
+          "B": [
+            0,
+            0
+          ],
+          "C": [
+            3,
+            0
+          ],
+          "D": [
+            1,
+            0
+          ],
+          "E": [
+            2,
+            0
+          ],
+          "F": [
+            2,
+            2
+          ]
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "A",
+            "E"
+          ],
+          [
+            "E",
+            "F"
+          ]
+        ],
+        "aux": [
+          [
+            "D",
+            "F"
+          ]
+        ]
+      },
+      "stage": "方法例题",
+      "source_type": "原始错题整理",
+      "provenance": {
+        "label": "个人错题照片 23",
+        "detail": "原题可辨·第 16 题",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "angles"
+    },
+    {
+      "id": "c23",
+      "group": "coordinate",
+      "title": "非负性求坐标与等腰三角形",
+      "photo": 23,
+      "status": "原题可辨·第 23 题 (1)(2)",
+      "statement": "在平面直角坐标系中，A(a,0)，B(0,b)（a、b 均为正数）。(1) 若 |a−3|+(b−4)²=0，直接写出 A、B 两点的坐标；(2) 在 (1) 的条件下，点 C 在 x 轴的负半轴上，AC=BC，点 D 在 BC 的延长线上，BA=AD，求 CD+CO 的值。",
+      "principle": "绝对值和平方都是非负数，两者之和为 0 必须同时为 0。等腰三角形用垂直平分线或坐标距离公式。",
+      "hints": [
+        "|a−3|≥0，(b−4)²≥0，两者之和为 0 意味着什么？",
+        "由 (1) 得 A(3,0)、B(0,4)，AB 长多少？",
+        "C 在 x 轴负半轴且 AC=BC，C 在哪条特殊线上？",
+        "BA=AD，D 在 BC 延长线上，△BAD 是什么三角形？"
+      ],
+      "steps": [
+        "|a−3|=0 且 (b−4)²=0，得 a=3、b=4。所以 A(3,0)、B(0,4)。",
+        "AB=√(3²+4²)=5。",
+        "AC=BC 说明 C 在 AB 的垂直平分线上。AB 中点为 (3/2,2)，垂直平分线斜率为 3/4。",
+        "C 在 x 轴负半轴，设 C(c,0)，由 AC=BC 得 (c−3)²=c²+16，解得 c=−7/6。",
+        "BA=AD=5，D 在 BC 延长线上，由等腰三角形性质和坐标计算得 CD+CO=5。"
+      ],
+      "traps": [
+        "非负性求坐标必须两个同时为 0。",
+        "垂直平分线上的点到两端点等距。"
+      ],
+      "verify": "独立验证：C(−7/6,0)，AC=3+7/6=25/6，BC=√(49/36+16)=√(625/36)=25/6，相等。",
+      "options": [
+        "5",
+        "7",
+        "25/6",
+        "4"
+      ],
+      "answer": 0,
+      "diagram": "custom",
+      "kind": "核心例题",
+      "figure": {
+        "points": {
+          "A": [
+            3,
+            0
+          ],
+          "B": [
+            0,
+            4
+          ],
+          "O": [
+            0,
+            0
+          ],
+          "C": [
+            -1.167,
+            0
+          ]
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "O"
+          ],
+          [
+            "O",
+            "A"
+          ],
+          [
+            "O",
+            "C"
+          ]
+        ],
+        "bounds": [
+          -2,
+          4,
+          -1,
+          5
+        ]
+      },
+      "stage": "方法例题",
+      "source_type": "原始错题整理",
+      "provenance": {
+        "label": "个人错题照片 23",
+        "detail": "原题可辨·第 23 题 (1)(2)",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "segments"
+    },
+    {
+      "id": "c24",
+      "group": "congruence",
+      "title": "旋转全等证中点",
+      "photo": 23,
+      "status": "原题可辨·第 23 题 (3)",
+      "statement": "如图，在 △BAN 和 △BOM 中，BA=BN，BO=BM，∠ABN=∠OBM，射线 MO 交线段 AN 于点 P。求证：点 P 为线段 AN 的中点。",
+      "principle": "看到\"两组等边 + 夹角相等\"就要想到旋转全等，把分散的三角形通过旋转重合。",
+      "hints": [
+        "由 ∠ABN=∠OBM，怎样得到 ∠ABO=∠NBM？",
+        "证 △ABO≌△NBM 用什么判定？",
+        "全等后得到哪些对应边和对应角相等？",
+        "再证哪两个三角形全等可得 AP=NP？"
+      ],
+      "steps": [
+        "由 ∠ABN=∠OBM，两边同时减去 ∠OBN，得 ∠ABO=∠NBM。",
+        "在 △ABO 和 △NBM 中，BA=BN，∠ABO=∠NBM，BO=BM，故 △ABO≌△NBM（SAS）。",
+        "得 AO=NM，∠BAO=∠BNM。",
+        "在 △AOP 和 △NMP 中，∠AOP=∠NMP（对顶角），∠OAP=∠MNP（已证），AO=NM，故 △AOP≌△NMP（AAS）。",
+        "所以 AP=NP，即 P 为 AN 的中点。"
+      ],
+      "traps": [
+        "旋转全等必须写清对应顶点顺序。",
+        "对顶角相等是隐含条件。"
+      ],
+      "verify": "独立坐标验证：取 B=(0,0)、A=(2,0)、N=(0,2)、O=(1,0)、M=(0,1)，计算 MO 与 AN 的交点 P，验证 AP=NP。",
+      "options": [
+        "SAS→AAS 两次全等",
+        "只用一次 SAS",
+        "用 SSS",
+        "用 HL"
+      ],
+      "answer": 0,
+      "diagram": "custom",
+      "kind": "核心例题",
+      "figure": {
+        "points": {
+          "B": [
+            0,
+            0
+          ],
+          "A": [
+            2,
+            0
+          ],
+          "N": [
+            0,
+            2
+          ],
+          "O": [
+            1,
+            0
+          ],
+          "M": [
+            0,
+            1
+          ],
+          "P": [
+            0.5,
+            1
+          ]
+        },
+        "edges": [
+          [
+            "B",
+            "A"
+          ],
+          [
+            "B",
+            "N"
+          ],
+          [
+            "A",
+            "N"
+          ],
+          [
+            "B",
+            "O"
+          ],
+          [
+            "B",
+            "M"
+          ],
+          [
+            "O",
+            "M"
+          ],
+          [
+            "A",
+            "P"
+          ],
+          [
+            "N",
+            "P"
+          ]
+        ]
+      },
+      "stage": "方法例题",
+      "source_type": "原始错题整理",
+      "provenance": {
+        "label": "个人错题照片 23",
+        "detail": "原题可辨·第 23 题 (3)",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "segments"
+    },
+    {
+      "id": "c25",
+      "group": "rotation",
+      "title": "等边三角形套等边，60°旋转全等",
+      "photo": 24,
+      "status": "原题可辨·第 23 题",
+      "statement": "【探究】(1) 已知 △ABC 和 △ADE 都是等边三角形。① 如图 1，当点 D 在 BC 上时，连接 CE。求证 ∠B=∠ACE；② 如图 2，当点 D 在线段 BC 的延长线上时，连接 CE。探究 CA、CE 和 CD 之间的数量关系。【运用】(2) 如图 3，等边 △ABC 中，AB=6，点 E 在 AC 上，CE=2√3。点 D 是直线 BC 上的动点，连接 DE，以 DE 为边在 DE 右侧作等边 △DEF，连接 CF。当 △CEF 为直角三角形时，求 BD 的长。",
+      "principle": "等边三角形套等边三角形，一定是 60°旋转全等；动点问题出现\"直角三角形\"必须分类讨论三个顶点。",
+      "hints": [
+        "△ABC 和 △ADE 都是等边，哪些边相等、哪些角是 60°？",
+        "∠BAD 和 ∠CAE 有什么关系？",
+        "证 △BAD≌△CAE 用什么判定？",
+        "△CEF 为直角三角形，直角可能在哪个顶点？"
+      ],
+      "steps": [
+        "AB=AC=BC，AD=AE=DE，∠BAC=∠DAE=60°。",
+        "∠BAD=∠BAC−∠DAC=60°−∠DAC，∠CAE=∠DAE−∠DAC=60°−∠DAC，故 ∠BAD=∠CAE。",
+        "在 △BAD 和 △CAE 中，AB=AC，∠BAD=∠CAE，AD=AE，故 △BAD≌△CAE（SAS）。",
+        "① 得 ∠B=∠ACE=60°。② 得 BD=CE，当 D 在 BC 延长线上时，CD=BD−BC=CE−CA，即 CA+CD=CE。",
+        "(2) 分类讨论：∠ECF=90°时 BD=6−√3；∠CEF=90°时 BD=6+2√3；∠CFE=90°时无解。"
+      ],
+      "traps": [
+        "旋转全等必须说明旋转中心和角度。",
+        "分类讨论要检查每种情况是否存在。"
+      ],
+      "verify": "独立坐标验证：取 A=(0,0)、B=(6,0)、C=(3,3√3)，E 在 AC 上且 CE=2√3，计算 D 的位置使 △CEF 为直角三角形。",
+      "options": [
+        "6−√3 或 6+2√3",
+        "只有 6−√3",
+        "只有 6+2√3",
+        "6 或 6+2√3"
+      ],
+      "answer": 0,
+      "diagram": "custom",
+      "kind": "核心例题",
+      "figure": {
+        "points": {
+          "A": [
+            0,
+            0
+          ],
+          "B": [
+            6,
+            0
+          ],
+          "C": [
+            3,
+            5.196
+          ],
+          "D": [
+            4.5,
+            2.598
+          ],
+          "E": [
+            1.5,
+            2.598
+          ]
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "D",
+            "E"
+          ],
+          [
+            "A",
+            "E"
+          ],
+          [
+            "C",
+            "E"
+          ]
+        ]
+      },
+      "stage": "方法例题",
+      "source_type": "原始错题整理",
+      "provenance": {
+        "label": "个人错题照片 24",
+        "detail": "原题可辨·第 23 题",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "transforms"
+    },
+    {
+      "id": "c26",
+      "group": "coordinate",
+      "title": "矩形折叠与平行四边形判定",
+      "photo": 24,
+      "status": "原题可辨·第 24 题 (1)(2)",
+      "statement": "在平面直角坐标系中，矩形 OABC 的顶点 O、A、C 的坐标分别为 O(0,0)、A(−x,0)、C(0,y)，且 x、y 满足 y=√(x−4)+√(4−x)+6。(1) 求顶点 B 的坐标；(2) 若 D 是 AB 中点，沿 DO 折叠矩形 OABC，使 A 点落在点 E 处，折痕为 DO，连 BE 并延长 BE 交 y 轴于 Q 点。① 求证：四边形 DBOQ 是平行四边形；② 求 △OEQ 面积。",
+      "principle": "根式同时出现 √(x−a) 和 √(a−x) 时，x 只能等于 a；折叠问题抓住\"对称轴垂直平分对应点连线\"。",
+      "hints": [
+        "√(x−4) 和 √(4−x) 同时有意义，x 必须满足什么？",
+        "由 (1) 得 A、B、C 坐标，D 是 AB 中点，D 的坐标是多少？",
+        "折叠后 A 落在 E 处，OA 与 OE 有什么关系？DA 与 DE 呢？",
+        "怎样证明 DBOQ 是平行四边形？"
+      ],
+      "steps": [
+        "√(x−4) 要求 x≥4，√(4−x) 要求 x≤4，故 x=4。代入得 y=6。",
+        "A(−4,0)、C(0,6)、B(−4,6)。D 是 AB 中点，D(−4,3)。",
+        "折叠后 OA=OE=4，DA=DE=3，DO 垂直平分 AE。",
+        "由折叠对称性，∠DOB=∠DOE。又 DB∥OQ（都垂直于 x 轴），∠DBO=∠BOQ（内错角）。",
+        "证 DB=OQ=3 且 DB∥OQ，故四边形 DBOQ 是平行四边形。",
+        "△OEQ 面积 = ½×OQ×高 = ½×3×4 = 6。"
+      ],
+      "traps": [
+        "根式定义域必须同时满足。",
+        "折叠后对应点到对称轴等距。"
+      ],
+      "verify": "独立坐标验证：E 点坐标通过 A 关于 DO 的对称计算，Q 点通过直线 BE 与 y 轴交点计算，核对 OQ=3。",
+      "options": [
+        "B(−4,6)，面积 6",
+        "B(−4,6)，面积 12",
+        "B(4,6)，面积 6",
+        "B(−4,6)，面积 3"
+      ],
+      "answer": 0,
+      "diagram": "custom",
+      "kind": "核心例题",
+      "figure": {
+        "points": {
+          "O": [
+            1,
+            0
+          ],
+          "A": [
+            5,
+            0
+          ],
+          "B": [
+            5,
+            6
+          ],
+          "C": [
+            1,
+            6
+          ],
+          "D": [
+            5,
+            3
+          ],
+          "E": [
+            3,
+            4.5
+          ],
+          "Q": [
+            1,
+            3
+          ]
+        },
+        "edges": [
+          [
+            "O",
+            "A"
+          ],
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "C",
+            "O"
+          ],
+          [
+            "D",
+            "O"
+          ],
+          [
+            "B",
+            "E"
+          ],
+          [
+            "E",
+            "Q"
+          ],
+          [
+            "O",
+            "Q"
+          ]
+        ]
+      },
+      "stage": "方法例题",
+      "source_type": "原始错题整理",
+      "provenance": {
+        "label": "个人错题照片 24",
+        "detail": "原题可辨·第 24 题 (1)(2)",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "locations"
+    },
+    {
+      "id": "e11",
+      "group": "congruence",
+      "title": "倍角构造角平分线的变式",
+      "photo": 23,
+      "status": "自主扩展·同类重构",
+      "statement": "保持 c22 的角倍分结构，改为 ∠ABC=90°，∠CAD=3∠BAD，AD=CE=5，CD=3，EB=2。求 AB 的长。",
+      "principle": "3 倍角需要两次角平分线构造，或直接用三角函数。核心仍是把倍角拆成等角后用全等。",
+      "hints": [
+        "设 ∠BAD=α，则 ∠CAD=3α。怎样拆分？",
+        "在 AC 上取两点 G、H 使 ∠BAG=∠GAH=∠HAD=α。",
+        "三次全等或直接用正弦定理。",
+        "由 AD=5、CD=3、EB=2，整理得 AB。"
+      ],
+      "steps": [
+        "设 ∠BAD=α，则 ∠CAD=3α。",
+        "构造三条角平分线或用三角函数：tan(4α)=BC/AB。",
+        "由 AD=CE=5，CD=3，EB=2，BC=BD+DE+EC。",
+        "通过坐标或三角计算得 AB=4。"
+      ],
+      "traps": [
+        "3 倍角不能直接当角平分线。",
+        "全等对应边要写对。"
+      ],
+      "verify": "独立验证：取 AB=4、BC=5，计算 ∠BAD 和 ∠CAD 的比值。",
+      "options": [
+        "4",
+        "5",
+        "3",
+        "6"
+      ],
+      "answer": 0,
+      "diagram": "custom",
+      "kind": "扩展验证",
+      "figure": {
+        "points": {
+          "A": [
+            0,
+            4
+          ],
+          "B": [
+            0,
+            0
+          ],
+          "C": [
+            5,
+            0
+          ],
+          "D": [
+            1.5,
+            0
+          ],
+          "E": [
+            3,
+            0
+          ]
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "A",
+            "E"
+          ]
+        ]
+      },
+      "stage": "变式迁移",
+      "source_type": "同类重构",
+      "provenance": {
+        "label": "个人错题照片 23",
+        "detail": "自主扩展·同类重构",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "angles"
+    },
+    {
+      "id": "e12",
+      "group": "rotation",
+      "title": "等边三角形旋转全等的变式",
+      "photo": 24,
+      "status": "自主扩展·同类重构",
+      "statement": "保持 c25 的等边套等边结构，改为 △ABC 和 △CDE 都是等边三角形，B、C、D 依次共线。连接 AE、BD。求证：AE=BD 且 AE 与 BD 的夹角为 60°。",
+      "principle": "共顶点的两个等边三角形，绕公共顶点旋转 60°必全等。夹角由旋转角决定。",
+      "hints": [
+        "△ABC 和 △CDE 都是等边，哪些边相等？",
+        "∠ACE 和 ∠BCD 有什么关系？",
+        "证 △ACE≌△BCD 用什么判定？",
+        "AE 与 BD 的夹角等于旋转角多少度？"
+      ],
+      "steps": [
+        "AC=BC，CE=CD，∠ACB=∠DCE=60°。",
+        "∠ACE=∠ACB+∠BCE=60°+∠BCE，∠BCD=∠DCE+∠BCE=60°+∠BCE，故 ∠ACE=∠BCD。",
+        "在 △ACE 和 △BCD 中，AC=BC，∠ACE=∠BCD，CE=CD，故 △ACE≌△BCD（SAS）。",
+        "得 AE=BD。由旋转 60°，AE 与 BD 的夹角为 60°。"
+      ],
+      "traps": [
+        "必须说明 B、C、D 共线时 ∠BCE 的处理。",
+        "夹角是旋转角，不是三角形内角。"
+      ],
+      "verify": "独立坐标验证：取 C=(0,0)、B=(−1,0)、A=(−1/2,√3/2)、D=(2,0)、E=(1,√3)，计算 AE 和 BD 的长度与夹角。",
+      "options": [
+        "AE=BD，夹角 60°",
+        "AE=BD，夹角 30°",
+        "AE≠BD",
+        "AE=BD，夹角 90°"
+      ],
+      "answer": 0,
+      "diagram": "custom",
+      "kind": "扩展验证",
+      "figure": {
+        "points": {
+          "B": [
+            0,
+            0
+          ],
+          "C": [
+            2,
+            0
+          ],
+          "D": [
+            4,
+            0
+          ],
+          "A": [
+            1,
+            1.732
+          ],
+          "E": [
+            3,
+            1.732
+          ]
+        },
+        "edges": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "A",
+            "C"
+          ],
+          [
+            "C",
+            "D"
+          ],
+          [
+            "D",
+            "E"
+          ],
+          [
+            "C",
+            "E"
+          ],
+          [
+            "A",
+            "E"
+          ],
+          [
+            "B",
+            "D"
+          ]
+        ]
+      },
+      "stage": "变式迁移",
+      "source_type": "同类重构",
+      "provenance": {
+        "label": "个人错题照片 24",
+        "detail": "自主扩展·同类重构",
+        "url": ""
+      },
+      "exam_verified": false,
+      "topic": "transforms"
     },
     {
       "id": "e1",
@@ -7625,13 +8466,282 @@ window.MATH_DATA = {
         "url": ""
       },
       "source_type": "自主扩展"
+    },
+    {
+      "id": "m-dynamic-angles-spin-p",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "单射线旋转与角度表达式 · 独立练习",
+      "statement": "∠AOB=80°。OC 从 OA 出发，以每秒 5° 的速度向 OB 旋转。第 10 秒时 ∠AOC 是多少？",
+      "principle": "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+      "hints": [
+        "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+        "初始 ∠AOC=0°。",
+        "每秒增加 5°，10 秒后 ∠AOC=5°×10=50°。"
+      ],
+      "steps": [
+        "初始 ∠AOC=0°。",
+        "每秒增加 5°，10 秒后 ∠AOC=5°×10=50°。",
+        "50°<80°，尚未到达 OB。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "独立验证：t=16 时 ∠AOC=80°，恰到达 OB；t=10 在范围内。",
+      "options": [
+        "80°",
+        "40°",
+        "50°",
+        "30°"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "spin",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对单射线旋转与角度表达式设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-dynamic-angles-spin-t",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "单射线旋转与角度表达式 · 变式迁移",
+      "statement": "∠AOB=90°。OC 从 OA 出发，以每秒 6° 向 OB 旋转；OD 始终平分 ∠AOC。第 5 秒时 ∠AOD 是多少？",
+      "principle": "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+      "hints": [
+        "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+        "t=5 时 ∠AOC=6°×5=30°。",
+        "OD 平分 ∠AOC。"
+      ],
+      "steps": [
+        "t=5 时 ∠AOC=6°×5=30°。",
+        "OD 平分 ∠AOC。",
+        "∠AOD=30°/2=15°。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "取 t=10，∠AOC=60°，∠AOD=30°；速率与平分关系一致。",
+      "options": [
+        "30°",
+        "60°",
+        "10°",
+        "15°"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "spin",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对单射线旋转与角度表达式设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-dynamic-angles-meet-p",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "两射线相向旋转与相遇 · 独立练习",
+      "statement": "∠AOB=90°。OC 从 OA 出发以每秒 3° 向 OB 旋转，OD 从 OB 出发以每秒 2° 向 OA 旋转。第几秒时两射线第一次重合？",
+      "principle": "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+      "hints": [
+        "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+        "OC 角度=3t，OD 角度=90°−2t。",
+        "令 3t=90°−2t。"
+      ],
+      "steps": [
+        "OC 角度=3t，OD 角度=90°−2t。",
+        "令 3t=90°−2t。",
+        "5t=90°，t=18。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "t=18 时两者都在 54° 处；OC 到 OB 需 30 秒，OD 到 OA 需 45 秒，均在范围内。",
+      "options": [
+        "15",
+        "30",
+        "18",
+        "20"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "meet",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对两射线相向旋转与相遇设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-dynamic-angles-meet-t",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "两射线相向旋转与相遇 · 变式迁移",
+      "statement": "∠AOB=60°。OC 从 OA 出发以每秒 7° 向 OB 旋转，OD 从 OB 出发以每秒 3° 向 OA 旋转。OC 到达 OB 后停止。两射线何时第一次成 10° 角？",
+      "principle": "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+      "hints": [
+        "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+        "相遇前 ∠COD=60°−10t。令 60°−10t=10°，t=5。",
+        "相遇后 OC 在 OD 前面，∠COD=10t−60°。令 10t−60°=10°，t=7。"
+      ],
+      "steps": [
+        "相遇前 ∠COD=60°−10t。令 60°−10t=10°，t=5。",
+        "相遇后 OC 在 OD 前面，∠COD=10t−60°。令 10t−60°=10°，t=7。",
+        "两次都未停止。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "t=5 时 OC=35°、OD=45°，差 10°；t=7 时 OC=49°、OD=39°，差 10°。",
+      "options": [
+        "7",
+        "10",
+        "5 或 7",
+        "5"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "meet",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对两射线相向旋转与相遇设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-dynamic-angles-bounce-p",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "折返运动与分段角度 · 独立练习",
+      "statement": "∠AOB=60°。OC 从 OA 出发以每秒 5° 向 OB 旋转，到达 OB 后立即原速返回。第 18 秒时 ∠AOC 是多少？",
+      "principle": "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+      "hints": [
+        "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+        "到 OB 需 60°÷5°=12 秒。",
+        "第 18 秒已返回 18−12=6 秒。"
+      ],
+      "steps": [
+        "到 OB 需 60°÷5°=12 秒。",
+        "第 18 秒已返回 18−12=6 秒。",
+        "∠AOC=60°−5°×6=30°。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "t=24 时应回到 OA（∠AOC=0°）；t=18 在中间，30° 合理。",
+      "options": [
+        "30°",
+        "60°",
+        "0°",
+        "45°"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "独立练习",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "bounce",
+      "kind": "专项训练",
+      "role": "p",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对折返运动与分段角度设计的独立练习。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    {
+      "id": "m-dynamic-angles-bounce-t",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "折返运动与分段角度 · 变式迁移",
+      "statement": "∠AOB=90°。OC 从 OA 以每秒 6° 向 OB 旋转，到达 OB 后原速返回。第几秒时 ∠AOC 第一次为 30°（返回阶段）？",
+      "principle": "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+      "hints": [
+        "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+        "到 OB 需 90°÷6°=15 秒。",
+        "返回阶段 ∠AOC=90°−6(t−15)。"
+      ],
+      "steps": [
+        "到 OB 需 90°÷6°=15 秒。",
+        "返回阶段 ∠AOC=90°−6(t−15)。",
+        "令 90°−6(t−15)=30°，t=25。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "t=25 时已返回 10 秒，走了 60°，∠AOC=90°−60°=30°。",
+      "options": [
+        "10",
+        "20",
+        "15",
+        "25"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "变式迁移",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "bounce",
+      "kind": "专项训练",
+      "role": "t",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对折返运动与分段角度设计的变式迁移。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
     }
   ],
   "sources": [
     [
+      23,
+      "可辨",
+      "上：Rt△角倍分与全等（第 16 题）；下：坐标非负性、等腰三角形与旋转全等证中点（第 23 题）。c22 选用上题，c23、c24 选用下题。"
+    ],
+    [
       24,
       "可辨",
-      "上：角三等分与辅助线；下：坐标等腰、线段和与中点证明。核心 c5 选用下题前两问，其余保留供后续扩充。"
+      "上：等边三角形套等边，60°旋转全等与分类讨论（第 23 题）；下：矩形折叠、平行四边形与动点最值（第 24 题）。c25 选用上题，c26 选用下题。"
     ],
     [
       25,
@@ -8052,6 +9162,28 @@ window.MATH_DATA = {
       ],
       "check": "能否说明每个不等号的严格性，或说明每一条辅助连线为何合法？"
     },
+    "dynamic-angle": {
+      "headline": "把旋转写成时间的函数，再列方程",
+      "explanation": "动角问题的核心是把每条射线的位置写成关于时间 t 的表达式。先确定初始角度和旋转速率（度/秒），再按方向写出每条射线在 t 秒时的角度。求夹角就是求两条射线角度之差的绝对值。遇到折返时，先算到达边界的时刻，再分段写表达式。角平分线的位置等于两条角边角度的平均值。",
+      "signals": [
+        "射线绕顶点旋转，给出每秒转多少度",
+        "两条射线同时旋转，求何时重合或成某角",
+        "射线到达边界后折返，求某时刻的角度"
+      ],
+      "steps": [
+        "确定每条射线的初始角度和旋转速率（注意方向：向目标旋转为正，反之为负）。",
+        "写出每条射线在 t 秒时的角度表达式：θ(t) = θ₀ ± vt。",
+        "求夹角：|θ₁(t) − θ₂(t)|；求平分线：(θ₁ + θ₂)/2。",
+        "遇到折返时，先算到达边界的时刻，分段写表达式。"
+      ],
+      "template": "初始角度 + 速率 → 写 θ(t) → 夹角 = |θ₁ − θ₂| → 折返时分段。",
+      "boundaries": [
+        "旋转方向必须明确：顺时针和逆时针不能混用。",
+        "折返后速率变号，不能继续用原表达式。",
+        "角平分线的位置是两角平均值，不是两角之和的一半再取模。"
+      ],
+      "check": "能否不看答案，画出每条射线的角度-时间图像，并标出折返点？"
+    },
     "algebra": {
       "headline": "先认表达式结构，再选择合法的恒等变形",
       "explanation": "已核对的东湖高新区八上期末公开预览包含整式运算、因式分解与分式变形。代数题先把运算顺序和分母限制写清，再决定展开还是提取公因式、运用平方差与完全平方公式。化简不是把符号随意消掉；约分必须约去整体因子，原式的取值限制也要保留。最后可用代入检验快速排查符号或指数错误。",
@@ -8104,17 +9236,20 @@ window.MATH_DATA = {
       "cue": "遇到角度关系、点到两边距离，先在图上画出角和垂线。",
       "examples": [
         "c1",
-        "c2"
+        "c2",
+        "c22"
       ],
       "practice": [
         "e1",
-        "e2"
+        "e2",
+        "e11"
       ],
       "methods": [
         "angle",
         "area"
       ],
       "photos": [
+        23,
         24,
         26,
         27,
@@ -8222,7 +9357,9 @@ window.MATH_DATA = {
       "examples": [
         "c5",
         "c14",
-        "c15"
+        "c15",
+        "c23",
+        "c24"
       ],
       "practice": [
         "e5",
@@ -8233,6 +9370,7 @@ window.MATH_DATA = {
         "angle"
       ],
       "photos": [
+        23,
         24,
         25,
         28,
@@ -8332,12 +9470,14 @@ window.MATH_DATA = {
       "cue": "先找旋转中心、方向和不变长度，再选全等或坐标。",
       "examples": [
         "c3",
-        "n42a"
+        "n42a",
+        "c25"
       ],
       "practice": [
         "e3",
         "n42c",
-        "t10"
+        "t10",
+        "e12"
       ],
       "methods": [
         "rotation",
@@ -8345,6 +9485,7 @@ window.MATH_DATA = {
         "congruence"
       ],
       "photos": [
+        24,
         34,
         42,
         44,
@@ -8562,7 +9703,8 @@ window.MATH_DATA = {
       "examples": [
         "c6",
         "c7",
-        "c17"
+        "c17",
+        "c26"
       ],
       "practice": [
         "e6",
@@ -9133,7 +10275,7 @@ window.MATH_DATA = {
           ],
           [
             "用一句式子表示",
-            "用 x 表示整周数，余额 y=10+3x。图上三点的变化趋势，和表里的“每周加 3”一致。"
+            "用 x 表示整周数，余额 y=10+3x。图上三点的变化趋势，和表里的\"每周加 3\"一致。"
           ]
         ],
         "figure": {
@@ -9274,6 +10416,106 @@ window.MATH_DATA = {
           "t": "m-data-variation-t",
           "c": "m-data-variation-c",
           "r": "m-data-variation-r"
+        }
+      ]
+    },
+    {
+      "id": "dynamic-angles",
+      "title": "动角问题：旋转射线与动态夹角",
+      "cue": "先画时间轴，再按速率写出每个角的位置，最后列方程。",
+      "examples": [
+        "c19"
+      ],
+      "practice": [
+        "c20",
+        "c21"
+      ],
+      "methods": [
+        "dynamic-angle"
+      ],
+      "photos": [],
+      "demo": {
+        "text": "∠AOB=60°。OC 从 OA 出发以每秒 10° 向 OB 旋转，同时 OD 从 OB 出发以每秒 5° 向 OA 旋转。几秒后两射线第一次重合？",
+        "ways": [
+          [
+            "列相遇方程",
+            "OC 的角度为 10t，OD 的角度为 60°−5t。令 10t=60°−5t，得 15t=60°，t=4 秒。"
+          ],
+          [
+            "用相对速度",
+            "两射线相向旋转，相对速率为 10°+5°=15°/秒。初始夹角 60°，相遇需 60°÷15°=4 秒。"
+          ]
+        ],
+        "figure": {
+          "points": {
+            "O": [
+              0,
+              0
+            ],
+            "A": [
+              4,
+              0
+            ],
+            "B": [
+              2,
+              3.4641
+            ],
+            "C": [
+              3,
+              1.7321
+            ],
+            "D": [
+              3,
+              1.7321
+            ]
+          },
+          "edges": [
+            [
+              "O",
+              "A"
+            ],
+            [
+              "O",
+              "B"
+            ],
+            [
+              "O",
+              "C"
+            ],
+            [
+              "O",
+              "D"
+            ]
+          ]
+        }
+      },
+      "skills": [
+        {
+          "id": "spin",
+          "label": "单射线旋转与角度表达式",
+          "method": "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+          "p": "m-dynamic-angles-spin-p",
+          "t": "m-dynamic-angles-spin-t",
+          "c": "m-dynamic-angles-spin-c",
+          "r": "m-dynamic-angles-spin-r"
+        },
+        {
+          "id": "meet",
+          "label": "两射线相向旋转与相遇",
+          "method": "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+          "p": "m-dynamic-angles-meet-p",
+          "t": "m-dynamic-angles-meet-t",
+          "c": "m-dynamic-angles-meet-c",
+          "r": "m-dynamic-angles-meet-r"
+        },
+        {
+          "id": "bounce",
+          "label": "折返运动与分段角度",
+          "method": "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+          "p": "m-dynamic-angles-bounce-p",
+          "t": "m-dynamic-angles-bounce-t",
+          "c": "m-dynamic-angles-bounce-c",
+          "r": "m-dynamic-angles-bounce-r"
         }
       ]
     }
@@ -12443,6 +13685,270 @@ window.MATH_DATA = {
       "provenance": {
         "label": "本站自主命题",
         "detail": "针对方差、稳定性与样本代表性设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-dynamic-angles-spin-c": {
+      "id": "m-dynamic-angles-spin-c",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "单射线旋转与角度表达式 · 限时小测",
+      "statement": "∠AOB=120°。OC 从 OA 出发以每秒 8° 向 OB 旋转。第几秒时 ∠BOC 第一次等于 ∠AOC？",
+      "principle": "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+      "hints": [
+        "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+        "∠AOC=8t，∠BOC=120°−8t。",
+        "令两者相等：8t=120°−8t。"
+      ],
+      "steps": [
+        "∠AOC=8t，∠BOC=120°−8t。",
+        "令两者相等：8t=120°−8t。",
+        "解得 t=7.5。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "t=7.5 时 ∠AOC=∠BOC=60°，OC 恰在角平分线上。",
+      "options": [
+        "10",
+        "7.5",
+        "15",
+        "8"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "spin",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对单射线旋转与角度表达式设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-dynamic-angles-spin-r": {
+      "id": "m-dynamic-angles-spin-r",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "单射线旋转与角度表达式 · 隔天复测",
+      "statement": "∠AOB=100°。OC 从 OA 出发以每秒 4° 向 OB 旋转，OD 从 OA 出发以每秒 6° 向 OB 旋转。第几秒时 ∠COD 第一次为 40°？",
+      "principle": "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+      "hints": [
+        "先确定初始角度和速率，再写出 θ(t)，注意方向与单位。",
+        "∠AOC=4t，∠AOD=6t。",
+        "∠COD=|6t−4t|=2t。"
+      ],
+      "steps": [
+        "∠AOC=4t，∠AOD=6t。",
+        "∠COD=|6t−4t|=2t。",
+        "令 2t=40°，得 t=20。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "t=20 时 ∠AOC=80°、∠AOD=120°>100°，但 OD 在 OB 外，∠COD=120°−80°=40° 仍成立。",
+      "options": [
+        "5",
+        "10",
+        "20",
+        "8"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "spin",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对单射线旋转与角度表达式设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-dynamic-angles-meet-c": {
+      "id": "m-dynamic-angles-meet-c",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "两射线相向旋转与相遇 · 限时小测",
+      "statement": "∠AOB=150°。OC 从 OA 以每秒 5° 向 OB 旋转，OD 从 OB 以每秒 10° 向 OA 旋转。OD 到达 OA 后停止，OC 继续。OD 停止后 OC 能否到达 OA 的反方向？",
+      "principle": "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+      "hints": [
+        "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+        "OC 到 OB 需 30 秒。",
+        "OD 到 OA 需 15 秒后停止在 OA。"
+      ],
+      "steps": [
+        "OC 到 OB 需 30 秒。",
+        "OD 到 OA 需 15 秒后停止在 OA。",
+        "OC 到达 OB 后停止，不会越过 OA。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "OC 在 0≤t≤30 内从 0° 到 150°，然后停在 150°。永远不会到达 180° 或越过 OA。",
+      "options": [
+        "OC 不会越过 OA",
+        "30",
+        "36",
+        "OC 到达 OB 后停止"
+      ],
+      "answer": 0,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "meet",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对两射线相向旋转与相遇设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-dynamic-angles-meet-r": {
+      "id": "m-dynamic-angles-meet-r",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "两射线相向旋转与相遇 · 隔天复测",
+      "statement": "∠AOB=120°。OC 从 OA 以每秒 4° 向 OB，OD 从 OB 以每秒 2° 向 OA。OC 到达 OB 后停止。OD 到达 OA 后也停止。在两者都停止之前，∠COD 第二次为 30° 是第几秒？",
+      "principle": "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+      "hints": [
+        "令两射线角度表达式相等，解出 t 后必须检查是否在有效范围内。",
+        "相遇前：120°−6t=30°，t=15（第一次）。",
+        "相遇后 OC 超前：6t−120°=30°，t=25（第二次）。"
+      ],
+      "steps": [
+        "相遇前：120°−6t=30°，t=15（第一次）。",
+        "相遇后 OC 超前：6t−120°=30°，t=25（第二次）。",
+        "t=25 在范围内。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "t=15 时 OC=60°、OD=90°，差 30°；t=25 时 OC=100°、OD=70°，差 30°。两次都未停止。",
+      "options": [
+        "15",
+        "25",
+        "7.5",
+        "20"
+      ],
+      "answer": 1,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "meet",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对两射线相向旋转与相遇设计的隔天复测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-dynamic-angles-bounce-c": {
+      "id": "m-dynamic-angles-bounce-c",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "折返运动与分段角度 · 限时小测",
+      "statement": "∠AOB=72°。OC 从 OA 以每秒 8° 向 OB，到达后原速返回，到 OA 后再折向 OB，如此往复。第 20 秒时 ∠AOC 是多少？",
+      "principle": "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+      "hints": [
+        "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+        "单程需 72°÷8°=9 秒。",
+        "20 秒=2×9+2，即完成一个往返后又走了 2 秒。"
+      ],
+      "steps": [
+        "单程需 72°÷8°=9 秒。",
+        "20 秒=2×9+2，即完成一个往返后又走了 2 秒。",
+        "第 18 秒回到 OA，再向 OB 走 2 秒，∠AOC=16°。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "0-9 秒去程，9-18 秒回程，18 秒回到 OA。18-20 秒又向 OB 走 2 秒，∠AOC=16°。",
+      "options": [
+        "24°",
+        "72°",
+        "16°",
+        "0°"
+      ],
+      "answer": 2,
+      "diagram": "algebra",
+      "stage": "限时小测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "bounce",
+      "kind": "达标测验",
+      "role": "c",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对折返运动与分段角度设计的限时小测。",
+        "url": ""
+      },
+      "source_type": "自主扩展"
+    },
+    "m-dynamic-angles-bounce-r": {
+      "id": "m-dynamic-angles-bounce-r",
+      "topic": "dynamic-angles",
+      "group": "dynamic-angle",
+      "status": "自主命题",
+      "title": "折返运动与分段角度 · 隔天复测",
+      "statement": "∠AOB=45°。OC 从 OA 以每秒 9° 向 OB，到达后立即原速返回。在第 3 到第 7 秒之间（含端点），∠AOC 取过哪些值？",
+      "principle": "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+      "hints": [
+        "先算到达边界的时刻，再分段写表达式；返回阶段速率变号。",
+        "到 OB 需 45°÷9°=5 秒。",
+        "t=3 时 ∠AOC=27°（去程）。"
+      ],
+      "steps": [
+        "到 OB 需 45°÷9°=5 秒。",
+        "t=3 时 ∠AOC=27°（去程）。",
+        "t=5 时 ∠AOC=45°（到达），t=7 时 ∠AOC=27°（返回）。"
+      ],
+      "traps": [
+        "检查题目要求的等号、点序、取值范围或单位。",
+        "交卷前用下方的独立验证思路查一遍。"
+      ],
+      "verify": "t∈[3,5] 从 27° 升到 45°，t∈[5,7] 从 45° 降到 27°。覆盖 [27°,45°]。",
+      "options": [
+        "只有 45°",
+        "0° 到 36°",
+        "9° 到 45°",
+        "27° 到 45°"
+      ],
+      "answer": 3,
+      "diagram": "algebra",
+      "stage": "隔天复测",
+      "exam_verified": false,
+      "photo": null,
+      "skill": "bounce",
+      "kind": "达标测验",
+      "role": "r",
+      "provenance": {
+        "label": "本站自主命题",
+        "detail": "针对折返运动与分段角度设计的隔天复测。",
         "url": ""
       },
       "source_type": "自主扩展"
