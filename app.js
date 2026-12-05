@@ -1,12 +1,50 @@
 'use strict';
 (async () => {
   const {questions: QS, groups: GROUPS, sources: SOURCES, methods: METHODS} = window.MATH_DATA;
-  const KEY='taotao-math-v1', $=id=>document.getElementById(id);
+  const FORMAT='taotao-math-v1', LEARNERS_KEY=FORMAT+'-learners', CURRENT_KEY=FORMAT+'-current';
+  const DEFAULT_LEARNER={id:'taotao',name:'淘淘'};
+  const $=id=>document.getElementById(id);
   const esc=text=>String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const validLearnerId=id=>/^[a-z0-9][a-z0-9-]{0,23}$/.test(id);
+  const learnerKey=id=>id==='taotao'?FORMAT:FORMAT+'::'+id;
+  function loadLearners(){
+    try{
+      const raw=JSON.parse(localStorage.getItem(LEARNERS_KEY)||'[]');
+      if(!Array.isArray(raw))throw Error('格式无效');
+      const list=[];
+      for(const x of raw){
+        if(!x||!validLearnerId(x.id)||typeof x.name!=='string')continue;
+        const name=x.name.trim().slice(0,20);
+        if(name&&!list.some(l=>l.id===x.id))list.push({id:x.id,name,createdAt:Number(x.createdAt)||0});
+      }
+      if(!list.some(l=>l.id==='taotao'))list.unshift(DEFAULT_LEARNER);
+      return list;
+    }catch{return [DEFAULT_LEARNER];}
+  }
+  function storeLearners(list){try{localStorage.setItem(LEARNERS_KEY,JSON.stringify(list));}catch{}}
+  const learners=loadLearners();
+  storeLearners(learners);
+  function resolveLearner(){
+    const param=new URLSearchParams(location.search).get('learner');
+    let saved=null;try{saved=localStorage.getItem(CURRENT_KEY);}catch{}
+    const id=[param,saved].find(x=>learners.some(l=>l.id===x))||learners[0].id;
+    return learners.find(l=>l.id===id)||learners[0];
+  }
+  const learner=resolveLearner();
+  function learnerUrl(id){const url=new URL(location.href);url.searchParams.set('learner',id);return url.pathname+url.search+url.hash;}
+  function applyLearnerChrome(){
+    const name=learner.name;
+    const brand=document.getElementById('brand-name'),footer=document.getElementById('footer-name');
+    if(brand)brand.textContent=name;if(footer)footer.textContent=name;
+    document.title=name+' · 数学错题研习室';
+  }
   let state={},storageOK=true;
+  const KEY=learnerKey(learner.id);
   try{state=validateState(JSON.parse(localStorage.getItem(KEY)||'{}'));}catch{storageOK=false;}
-  const ledger=await new window.LearningHistory().init(state);
+  const ledger=await new window.LearningHistory().init(state,learner.id);
   state=ledger.snapshots();
+  applyLearnerChrome();
+  try{history.replaceState(null,'',learnerUrl(learner.id));}catch{}
   let current='c4',view='overview',method='angle',section='',originalPhoto=null,selectedTopic='',group='all',kind='all',query='',queueOnly=false;
   let historyGroup='all',historyType='all',historyQuestion='all',historyPage=0;
   const selection={},attempts={},hintCounts={},revealed={},runIds={},runSeconds={};
@@ -393,20 +431,26 @@
     $('mark-method').onclick=()=>{log('method','module-'+method);toast('本次方法阅读已加入个人学习轨迹。');$('mark-method').textContent='再次确认已读，保留学习足迹';};wireRoutes($('workspace'));
   }
   function download(content,name,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+  function learnerCard(){
+    return `<section class="card learner-card"><h3>当前学习档案</h3><p class="small">当前孩子：<strong>${esc(learner.name)}</strong>（代号 ${learner.id}）。每个孩子的判断、笔记、小测与隔天复测各自独立记录，互不影响；切换或新建后页面重新载入，网址带 ?learner= 标识。</p><div class="learner-row"><label>切换孩子<select id="learner-page-select">${learners.map(l=>`<option value="${l.id}" ${l.id===learner.id?'selected':''}>${esc(l.name)}</option>`).join('')}</select></label><label>重命名当前档案<input id="learner-rename" value="${esc(learner.name)}" maxlength="20"></label><button id="learner-rename-save">保存名称</button></div><div class="learner-row new"><label>新建孩子档案<input id="learner-new-name" placeholder="称呼，如：乐乐" maxlength="20"></label><label>网址代号（可选）<input id="learner-new-code" placeholder="小写字母，如 lele" pattern="[a-z0-9-]+"></label><button id="learner-new-create">新建并切换</button></div><p class="small">代号仅用于网址区分，可用拼音；不填会自动生成。新建后立即进入新档案，旧档案随时可切回。</p></section>`;
+  }
   function renderProgress(){
     const retests=TOPICS.map(t=>({t,p:topicProgress(t)})).filter(({p})=>p.test&&!p.retest),
       m=metrics(),marked=QS.filter(q=>studied(q.id)),due=QS.filter(q=>dueNow(q.id));
-    $('workspace').innerHTML=`<div class="workspace-head"><h2>个人学习档案</h2><p>逐次保留，持续累加，重复导入自动去重</p></div>${kpis(m)}<section class="card"><h3>档案保存与迁移</h3><p class="memory-info">判断、自评、提示、解答查看、笔记修订与有效学习时长分别留档。数据库保存在当前浏览器；JSON 备份可跨设备合并，CSV 便于表格分析。清除浏览器站点数据会删除本机档案，请定期备份。</p><div class="toolbar"><button id="export">导出完整 JSON 备份</button><button id="export-csv">导出答题明细 CSV</button><label class="file-label" for="import">增量导入备份<input type="file" id="import" class="hidden" accept="application/json,.json"></label><button id="print">打印当前研习题</button></div><div id="import-result" role="status"></div><p class="small">历史按事件编号合并，不覆盖已有答题。相同事件重复导入只保留一份；最新状态从历史重算。旧版备份可迁入，旧版缺失的逐次时间和操作不会虚构补齐。</p></section><section class="card"><h3>题型复测安排</h3>${retests.length?retests.map(({t,p})=>`<p>${topicLink(t.id,t.title,'assessment')} · ${p.review?.allCorrect?'待核对纸笔':p.due<=Date.now()?'已到复测时间':dateLabel(p.due)+' 开始'}</p>`).join(''):'<p class="small">通过一类小测后，这里会显示隔天复测时间。</p>'}</section><section class="card"><h3>现在可复习的题目</h3>${due.length?due.map(q=>progressRow(q,true)).join(''):'<p class="empty">暂时没有到期题。可以从总体方法或一组新例题开始。</p>'}</section><section class="card">${activityChart()}</section><section class="card"><h3>专题长期跟踪</h3>${topicTable()}</section><section class="card"><h3>完整学习时间线</h3><div class="history-filters"><label>专题<select id="history-group"><option value="all">全部专题</option>${TOPICS.map(t=>`<option value="${t.id}" ${historyGroup===t.id?'selected':''}>${t.title}</option>`).join('')}</select></label><label>题目<select id="history-question"><option value="all">全部题目与模块</option>${QS.map(q=>`<option value="${q.id}" ${historyQuestion===q.id?'selected':''}>${q.id.toUpperCase()} · ${q.title}</option>`).join('')}</select></label><label>活动<select id="history-type"><option value="all">全部活动</option>${Object.entries({...EVENT_NAMES,method:'总体方法已读'}).map(([id,text])=>`<option value="${id}" ${historyType===id?'selected':''}>${text}</option>`).join('')}</select></label></div><div id="history-total" class="small"></div><div id="history-events"></div><div class="toolbar"><button id="history-previous">较新的记录</button><span id="history-pages"></span><button id="history-next">更早的记录</button></div></section><section class="card"><h3>所有题目的当前状态</h3>${marked.length?marked.map(q=>progressRow(q,false)).join(''):'<p class="empty">还没有学习活动。</p>'}</section>`;
-    $('export').onclick=async()=>{flushNote();flushClock();await ledger.flush();download(JSON.stringify({format:KEY,version:2,exportedAt:new Date().toISOString(),records:ledger.snapshots(),events:ledger.events},null,2),'淘淘数学学习记录-'+new Date().toISOString().slice(0,10)+'.json','application/json');toast('完整历史已导出，包含全部累计事件。');};
-    $('export-csv').onclick=()=>{const columns=['事件编号','时间','题号','专题','题目','选择','是否正确','提示层数','已查看解答','本轮有效秒数','错误原因'];const rows=ledger.events.filter(e=>e.type==='attempt').map(e=>[e.id,new Date(e.at).toISOString(),e.qid,TOPICS.find(t=>t.id===eventGroup(e))?.title||eventGroup(e),eventTitle(e),'ABCD'[e.data.choice],e.data.correct?'是':'否',e.data.hints,e.data.revealed?'是':'否',e.data.seconds.toFixed(1),e.data.reason]);const csvValue=x=>'"'+String(x??'').replace(/^[=+@\-]/,"'").replace(/"/g,'""')+'"';download('\uFEFF'+[columns,...rows].map(r=>r.map(csvValue).join(',')).join('\r\n'),'淘淘数学答题明细.csv','text/csv;charset=utf-8');toast('答题明细已导出。');};
+    $('workspace').innerHTML=`<div class="workspace-head"><h2>个人学习档案 · ${esc(learner.name)}</h2><p>逐次保留，持续累加，重复导入自动去重</p></div>${learnerCard()}${kpis(m)}<section class="card"><h3>档案保存与迁移</h3><p class="memory-info">判断、自评、提示、解答查看、笔记修订与有效学习时长分别留档。数据库保存在当前浏览器；JSON 备份可跨设备合并，CSV 便于表格分析。清除浏览器站点数据会删除本机档案，请定期备份。</p><div class="toolbar"><button id="export">导出完整 JSON 备份</button><button id="export-csv">导出答题明细 CSV</button><label class="file-label" for="import">增量导入备份<input type="file" id="import" class="hidden" accept="application/json,.json"></label><button id="print">打印当前研习题</button></div><div id="import-result" role="status"></div><p class="small">历史按事件编号合并，不覆盖已有答题。相同事件重复导入只保留一份；最新状态从历史重算。旧版备份可迁入，旧版缺失的逐次时间和操作不会虚构补齐。</p></section><section class="card"><h3>题型复测安排</h3>${retests.length?retests.map(({t,p})=>`<p>${topicLink(t.id,t.title,'assessment')} · ${p.review?.allCorrect?'待核对纸笔':p.due<=Date.now()?'已到复测时间':dateLabel(p.due)+' 开始'}</p>`).join(''):'<p class="small">通过一类小测后，这里会显示隔天复测时间。</p>'}</section><section class="card"><h3>现在可复习的题目</h3>${due.length?due.map(q=>progressRow(q,true)).join(''):'<p class="empty">暂时没有到期题。可以从总体方法或一组新例题开始。</p>'}</section><section class="card">${activityChart()}</section><section class="card"><h3>专题长期跟踪</h3>${topicTable()}</section><section class="card"><h3>完整学习时间线</h3><div class="history-filters"><label>专题<select id="history-group"><option value="all">全部专题</option>${TOPICS.map(t=>`<option value="${t.id}" ${historyGroup===t.id?'selected':''}>${t.title}</option>`).join('')}</select></label><label>题目<select id="history-question"><option value="all">全部题目与模块</option>${QS.map(q=>`<option value="${q.id}" ${historyQuestion===q.id?'selected':''}>${q.id.toUpperCase()} · ${q.title}</option>`).join('')}</select></label><label>活动<select id="history-type"><option value="all">全部活动</option>${Object.entries({...EVENT_NAMES,method:'总体方法已读'}).map(([id,text])=>`<option value="${id}" ${historyType===id?'selected':''}>${text}</option>`).join('')}</select></label></div><div id="history-total" class="small"></div><div id="history-events"></div><div class="toolbar"><button id="history-previous">较新的记录</button><span id="history-pages"></span><button id="history-next">更早的记录</button></div></section><section class="card"><h3>所有题目的当前状态</h3>${marked.length?marked.map(q=>progressRow(q,false)).join(''):'<p class="empty">还没有学习活动。</p>'}</section>`;
+    $('export').onclick=async()=>{flushNote();flushClock();await ledger.flush();download(JSON.stringify({format:FORMAT,version:2,learner:learner.id,learnerName:learner.name,exportedAt:new Date().toISOString(),records:ledger.snapshots(),events:ledger.events},null,2),learner.name+'数学学习记录-'+new Date().toISOString().slice(0,10)+'.json','application/json');toast('完整历史已导出，包含全部累计事件。');};
+    $('export-csv').onclick=()=>{const columns=['事件编号','时间','题号','专题','题目','选择','是否正确','提示层数','已查看解答','本轮有效秒数','错误原因'];const rows=ledger.events.filter(e=>e.type==='attempt').map(e=>[e.id,new Date(e.at).toISOString(),e.qid,TOPICS.find(t=>t.id===eventGroup(e))?.title||eventGroup(e),eventTitle(e),'ABCD'[e.data.choice],e.data.correct?'是':'否',e.data.hints,e.data.revealed?'是':'否',e.data.seconds.toFixed(1),e.data.reason]);const csvValue=x=>'"'+String(x??'').replace(/^[=+@\-]/,"'").replace(/"/g,'""')+'"';download('\uFEFF'+[columns,...rows].map(r=>r.map(csvValue).join(',')).join('\r\n'),learner.name+'数学答题明细.csv','text/csv;charset=utf-8');toast('答题明细已导出。');};
     $('import').onchange=async e=>{
-      try{const file=e.target.files[0];if(!file)return;if(file.size>100*1024*1024)throw Error('备份超过 100MB，请拆分后导入');const raw=JSON.parse(await file.text());if(raw.format!==KEY||![1,2].includes(raw.version))throw Error('备份格式或版本不匹配');let events;
+      try{const file=e.target.files[0];if(!file)return;if(file.size>100*1024*1024)throw Error('备份超过 100MB，请拆分后导入');const raw=JSON.parse(await file.text());const fmt=String(raw.format||'');if((fmt!==FORMAT&&!fmt.startsWith(FORMAT+'::'))||![1,2].includes(raw.version))throw Error('备份格式或版本不匹配');let events;
         if(raw.version===2){events=raw.events;if(!Array.isArray(events))throw Error('备份中缺少逐次历史');}
         else{const clean=validateState(raw.records);events=Object.entries(clean).map(([qid,s])=>ledger.legacyEvent(qid,s));}
-        const added=await ledger.merge(events);state=ledger.snapshots();save();renderProgress();$('import-result').textContent=`导入完成：新增 ${added} 条事件，相同历史已自动去重。`;toast(`新增 ${added} 条历史，已有记录保留。`);
+        const added=await ledger.merge(events);state=ledger.snapshots();save();const cross=(raw.learner&&String(raw.learner)!==learner.id)?'（来自其他孩子档案，已合并到当前档案）':'';renderProgress();$('import-result').textContent=`导入完成：新增 ${added} 条事件，相同历史已自动去重${cross}。`;toast(`新增 ${added} 条历史，已有记录保留。`);
       }catch(error){$('import-result').textContent='导入失败：'+error.message;}
     };
     $('print').onclick=()=>{setView('learn');document.querySelectorAll('#lesson details').forEach(d=>d.open=true);window.print();};
+    $('learner-page-select').onchange=e=>{const id=e.target.value;if(id&&id!==learner.id)switchLearner(id);};
+    $('learner-rename-save').onclick=()=>{try{const l=renameLearner(learner.id,$('learner-rename').value);learner.name=l.name;applyLearnerChrome();if(topLearnerSelect)populateLearnerSelect(topLearnerSelect);renderProgress();toast('当前档案已改名为 '+l.name);}catch(error){toast(error.message);}};
+    $('learner-new-create').onclick=()=>{try{const id=createLearner($('learner-new-name').value,$('learner-new-code').value);location.href=learnerUrl(id);}catch(error){toast(error.message);}};
     $('history-group').onchange=e=>{historyGroup=e.target.value;historyPage=0;renderHistoryList();};$('history-type').onchange=e=>{historyType=e.target.value;historyPage=0;renderHistoryList();};$('history-question').onchange=e=>{historyQuestion=e.target.value;historyPage=0;renderHistoryList();};
     $('history-previous').onclick=()=>{historyPage--;renderHistoryList();};$('history-next').onclick=()=>{historyPage++;renderHistoryList();};renderHistoryList();wireRoutes($('workspace'));
   }
@@ -739,6 +783,40 @@
   document.addEventListener('visibilitychange',()=>{flushClock();flushNote();clockVisible=!document.hidden;lastTick=Date.now();if(clockVisible)lastActivity=Date.now();});
   window.addEventListener('pagehide',()=>{flushNote();flushClock();ledger.flush();});
   window.addEventListener('hashchange',()=>navigate(location.hash,{write:false}));window.addEventListener('popstate',()=>navigate(location.hash,{write:false}));
+  function populateLearnerSelect(select){
+    select.innerHTML=learners.map(l=>`<option value="${l.id}" ${l.id===learner.id?'selected':''}>${esc(l.name)}</option>`).join('')+'<option value="__new__">＋ 新建孩子档案</option>';
+  }
+  async function switchLearner(id){
+    if(!learners.some(l=>l.id===id)||id===learner.id)return;
+    flushNote();flushClock();await ledger.flush();
+    try{localStorage.setItem(CURRENT_KEY,id);}catch{}
+    location.href=learnerUrl(id);
+  }
+  function createLearner(name,code){
+    const n=String(name||'').trim().slice(0,20);
+    if(!n)throw Error('请填写孩子称呼');
+    let id=String(code||'').trim().toLowerCase();
+    if(id){if(!validLearnerId(id)||id.length<2)throw Error('代号需 2–24 位小写字母/数字/连字符');}
+    else id='kid'+Date.now().toString(36);
+    if(learners.some(l=>l.id===id))throw Error('代号已被使用，换一个');
+    learners.push({id,name:n,createdAt:Date.now()});storeLearners(learners);
+    try{localStorage.setItem(CURRENT_KEY,id);}catch{}
+    return id;
+  }
+  function renameLearner(id,name){
+    const l=learners.find(x=>x.id===id);if(!l)throw Error('档案不存在');
+    const n=String(name||'').trim().slice(0,20);if(!n)throw Error('称呼不能为空');
+    l.name=n;storeLearners(learners);return l;
+  }
+  const topLearnerSelect=document.getElementById('learner-select');
+  if(topLearnerSelect){
+    populateLearnerSelect(topLearnerSelect);
+    topLearnerSelect.onchange=async e=>{
+      const id=e.target.value;
+      if(id==='__new__'){navigate('progress');setTimeout(()=>{const input=document.getElementById('learner-new-name');if(input)input.focus();},150);return;}
+      await switchLearner(id);
+    };
+  }
   buildGlobalMap();navigate(location.hash||'overview',{scroll:false,replace:true});save();
   document.documentElement.dataset.appReady='true';
 })();
