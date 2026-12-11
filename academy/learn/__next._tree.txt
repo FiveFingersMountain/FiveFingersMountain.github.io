@@ -2,4 +2,4 @@
 :HL["/academy/_next/static/chunks/3fn3jgideugfy.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"learn","h":64,"c":"$Q2"}]]
-0:{"b":"xrLDjX_-vZArBzHBJRovk","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"6zdAVnS_ZpA_Xmf3lCwRT","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
