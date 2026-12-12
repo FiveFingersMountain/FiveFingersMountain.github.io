@@ -1,6 +1,6 @@
 'use strict';
 (async () => {
-  const {questions: QS, groups: GROUPS, sources: SOURCES, methods: METHODS} = window.MATH_DATA;
+  const {questions: QS, groups: GROUPS, sources: SOURCES, methods: METHODS, date_batches: DATE_BATCHES = []} = window.MATH_DATA;
   const FORMAT='taotao-math-v1', LEARNERS_KEY=FORMAT+'-learners', CURRENT_KEY=FORMAT+'-current';
   const DEFAULT_LEARNER={id:'taotao',name:'淘淘'};
   const $=id=>document.getElementById(id);
@@ -99,7 +99,7 @@
     $('continue').textContent=hasPractised()?'继续我的学习':'从一个小例子开始';
     $('hero-progress').max=TOPICS.length;$('global-meter').max=QS.length;$('hero-method-count').textContent=TOPICS.length;$('hero-question-count').textContent=QS.length;$('hero-photo-count').textContent=SOURCES.length;$('global-map-label').textContent=`展开全局目录 · ${TOPICS.length} 类题 / 全部 ${QS.length} 题`;
     $('hero-progress').value=certified;$('hero-progress-text').textContent=`复测通过 ${certified} / ${TOPICS.length} 类`;$('hero-percent').textContent=Math.round(certified/TOPICS.length*100)+'%';$('review-count').textContent=m.due||'';
-    if($('global-studied')){$('global-studied').textContent=`已学习 ${m.studied}/${QS.length}`;$('global-mastery').textContent=`复测通过 ${certified}/${TOPICS.length} 类`;$('global-meter').value=m.studied;$('global-due').textContent=`待复习 ${m.due}`;$('global-location').textContent=view==='learn'?`${current.toUpperCase()} · ${findQuestion(current)?.title}`:view==='type'?TOPICS.find(t=>t.id===selectedTopic)?.title:({overview:'学习总览',route:'题型地图',curriculum:'初中数学全景',examples:'讲解例题',practice:'专项训练',method:'方法解读',progress:'个人学习档案',sources:'素材核对',originals:'原始错题',exams:'真题训练'}[view]);}
+    if($('global-studied')){$('global-studied').textContent=`已学习 ${m.studied}/${QS.length}`;$('global-mastery').textContent=`复测通过 ${certified}/${TOPICS.length} 类`;$('global-meter').value=m.studied;$('global-due').textContent=`待复习 ${m.due}`;$('global-location').textContent=view==='learn'?`${current.toUpperCase()} · ${findQuestion(current)?.title}`:view==='type'?TOPICS.find(t=>t.id===selectedTopic)?.title:({overview:'学习总览',route:'题型地图',curriculum:'初中数学全景',examples:'讲解例题',practice:'专项训练',method:'方法解读',progress:'个人学习档案',sources:'素材核对',originals:'原始错题',exams:'真题训练',dates:'按日期复习'}[view]);}
     document.querySelectorAll('[data-question-state]').forEach(a=>{const id=a.dataset.questionState;a.className='map-question '+progressClass(id);a.setAttribute('aria-label',`${id.toUpperCase()} ${QS.find(q=>q.id===id)?.title} · ${statusText(id)}`);a.querySelector('span').textContent=statusText(id);a.setAttribute('aria-current',String(view==='learn'&&id===current));});
     document.querySelectorAll('[data-group-progress]').forEach(e=>{const list=QS.filter(q=>q.topic===e.dataset.groupProgress),s=metrics(list);e.textContent=`已学 ${s.studied}/${list.length} · 独立做对 ${countPassed(list.map(q=>q.id))}`;});
     const warning=ledger.warning||(!storageOK?'当前浏览器不允许保存摘要，请导出备份。':'');
@@ -127,7 +127,7 @@
     if(QS.some(q=>q.id===parts[0])){current=parts[0];view='learn';section=['question','principle','answer','solution','traps','verify','note','history'].includes(parts[1])?parts[1]:'';}
     else if(parts[0]==='methods'&&GROUPS.some(g=>g[0]===parts[1])){method=parts[1];view='method';}
     else if(parts[0]==='type'&&TOPICS.some(t=>t.id===parts[1])){view='type';selectedTopic=parts[1];section=TOPIC_SECTIONS.includes(parts[2])?parts[2]:'';}
-    else{view=['overview','route','curriculum','examples','practice','progress','sources','originals','exams'].includes(parts[0])?parts[0]:'overview';if(view==='originals'&&SOURCES.some(s=>String(s[0])===parts[1]))originalPhoto=+parts[1];}
+    else{view=['overview','route','curriculum','examples','practice','progress','sources','originals','exams','dates'].includes(parts[0])?parts[0]:'overview';if(view==='originals'&&SOURCES.some(s=>String(s[0])===parts[1]))originalPhoto=+parts[1];}
     if(view!=='learn')clockQuestion=null;
     const canonical=view==='learn'?current+(section?'/'+section:''):view==='method'?'methods/'+method:view==='type'?topicHref(selectedTopic,section):view==='originals'&&originalPhoto?'originals/'+originalPhoto:view;
     if(write&&location.hash!=='#'+canonical)history[replace?'replaceState':'pushState'](null,'','#'+canonical);
@@ -150,7 +150,7 @@
     document.querySelector('.hero').classList.toggle('hidden',view!=='overview');
     document.querySelectorAll('.topbar [data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view||(['method','type'].includes(view)&&b.dataset.view==='route')));
     updateStats();
-    if(view==='overview')return renderOverview();if(view==='route')return renderRoute();if(view==='method')return renderMethod();if(view==='type')return renderTopic();if(view==='curriculum')return renderCurriculum();if(view==='examples'||view==='practice')return renderTopicBank(view);if(view==='originals')return renderOriginals();if(view==='exams')return renderExams();if(view==='sources'){renderSources();return;}if(view==='progress')return renderProgress();
+    if(view==='overview')return renderOverview();if(view==='route')return renderRoute();if(view==='method')return renderMethod();if(view==='type')return renderTopic();if(view==='curriculum')return renderCurriculum();if(view==='examples'||view==='practice')return renderTopicBank(view);if(view==='originals')return renderOriginals();if(view==='exams')return renderExams();if(view==='sources'){renderSources();return;}if(view==='dates')return renderDateBatches();if(view==='progress')return renderProgress();
     $('workspace').innerHTML=`<div class="workspace-head"><h2>今天，把一道题学透</h2><p>独立思考 · 分层提示 · 方法迁移</p></div><div class="study-layout"><aside class="sidebar" aria-label="题目筛选">${topicLink(findQuestion(current).topic,'打开本类研习路线','','method-return')}<label class="small" for="search">搜索题目、方法或照片编号</label><input id="search" class="search" type="search" placeholder="试试：面积、往返、34" value="${esc(query)}"><div class="filters"><label class="hidden" for="group">选择专题</label><select id="group"><option value="all">全部题型</option>${TOPICS.map(t=>`<option value="${t.id}" ${group===t.id?'selected':''}>${t.title}</option>`).join('')}</select><label class="hidden" for="kind">选择题型</label><select id="kind"><option value="all">核心与扩展</option>${[...new Set(QS.map(q=>q.kind))].map(k=>`<option ${kind===k?'selected':''}>${k}</option>`).join('')}</select><label class="small"><input type="checkbox" id="queue-only" ${queueOnly?'checked':''}> 只看已到期复习</label></div><div class="small" id="filter-count"></div><div id="lesson-list" class="lesson-list"></div></aside><article id="lesson" aria-label="题目详情"></article></div>`;
     $('search').oninput=e=>{query=e.target.value;renderList();};$('group').onchange=e=>{group=e.target.value;renderList();};$('kind').onchange=e=>{kind=e.target.value;renderList();};$('queue-only').onchange=e=>{queueOnly=e.target.checked;renderList();};
     renderList();renderLesson();wireRoutes($('workspace'));
@@ -373,12 +373,127 @@
       };
       $('construction').onclick=()=>{show=!show;$('construction').textContent=show?'收起作图辅助线':'显示作图辅助线';draw();};draw();return;
     }
+    if(q.diagram==='locus'){
+      const f=q.figure;
+      const lt=f.locus_type||'perp_bisector';
+      const pts=Object.entries(f.points);
+      // Extract key geometric data
+      const ptArr=Object.values(f.points);
+      const labelMap={};pts.forEach(([k,v])=>{labelMap[k]=v;});
+
+      if(lt==='perp_bisector'){
+        // A, B are fixed; M is midpoint; P slides on the perpendicular bisector
+        const [A,B,M,P]=ptArr;
+        const yMin=f.bounds?Math.max(f.bounds[2],0):0;
+        const yMax=f.bounds?f.bounds[3]:6;
+        control('拖动 P 沿垂直平分线移动',yMin+.3,yMax-.3,P[1]||3,.1,t=>{
+          const curP=[M[0],t];
+          const dA=Math.hypot(curP[0]-A[0],curP[1]-A[1]).toFixed(2);
+          const dB=Math.hypot(curP[0]-B[0],curP[1]-B[1]).toFixed(2);
+          const dyn={...f.points,P:[...curP,'P',-18,-5]};
+          const extra=(xy)=>{
+            const [x1,y1]=xy([M[0],f.bounds?f.bounds[2]:-2]);
+            const [x2,y2]=xy([M[0],f.bounds?f.bounds[3]:8]);
+            let out=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ae7026" stroke-width="2.2" stroke-dasharray="5,3" opacity=".65"/>`;
+            if(yMin>0){
+              const [rx,ry]=xy([M[0],yMin]);
+              out+=`<circle cx="${rx}" cy="${ry}" r="4" fill="#ae7026" opacity=".8"/><text x="${rx+8}" y="${ry+4}" fill="#ae7026" style="font-size:10px">起点</text>`;
+            }
+            return out;
+          };
+          put(figure(dyn,f.edges||[],{...f,bounds:f.bounds,aux:[...(f.aux||[]),['P','A'],['P','B']],extra}));
+          $('readout').textContent=`P = (${M[0]}, ${t.toFixed(1)})\nPA = ${dA}\nPB = ${dB}\n${Math.abs(dA-dB)<.05?'✓ PA = PB 成立':'拖动中…'}`;
+        });
+      } else if(lt==='circle'){
+        // C is center, P₁ is on circle; slide angle to move P around
+        const C=ptArr[0];
+        const P1=ptArr[1];
+        const r=Math.hypot(P1[0]-C[0],P1[1]-C[1]);
+        const startAngle=Math.atan2(P1[1]-C[1],P1[0]-C[0])*180/Math.PI;
+        control('拖动 P 沿圆移动',0,360,startAngle,1,deg=>{
+          const rad=deg*Math.PI/180;
+          const curP=[C[0]+r*Math.cos(rad),C[1]+r*Math.sin(rad)];
+          const dist=Math.hypot(curP[0]-C[0],curP[1]-C[1]).toFixed(2);
+          const dyn={...f.points,P:[...curP,'P',-18,-5]};
+          const extra=(xy)=>{
+            const [cx,cy]=xy(C);
+            const scale=Math.min(280/Math.max(f.bounds[1]-f.bounds[0],.01),195/Math.max(f.bounds[3]-f.bounds[2],.01));
+            return `<circle cx="${cx}" cy="${cy}" r="${r*scale}" fill="none" stroke="#ae7026" stroke-width="2.2" stroke-dasharray="5,3" opacity=".6"/>`;
+          };
+          put(figure(dyn,f.edges||[],{...f,bounds:f.bounds,aux:[...(f.aux||[]),['C','P']],extra}));
+          $('readout').textContent=`P = (${curP[0].toFixed(1)}, ${curP[1].toFixed(1)})\nPC = ${dist}（半径 = ${r.toFixed(1)}）\n${Math.abs(dist-r)<.1?'✓ 在圆上':'拖动中…'}`;
+        });
+      } else if(lt==='parallel'){
+        // AB is the reference line; slide P along the parallel lines
+        const [A,B]=ptArr;
+        const dy=f.parallel_offset||3;
+        control('拖动 P 沿平行线移动',f.bounds?f.bounds[0]+.5:-1,f.bounds?f.bounds[1]-.5:7,ptArr.length>2?ptArr[2][0]:3,.1,x=>{
+          const curP=[x,dy];
+          const dist=Math.abs(curP[1]-(A[1]||0)).toFixed(1);
+          const dyn={...f.points,P:[...curP,'P',8,-8]};
+          const extra=(xy)=>{
+            const [x1a,y1a]=xy([f.bounds?f.bounds[0]:-2,dy]);
+            const [x2a,y2a]=xy([f.bounds?f.bounds[1]:8,dy]);
+            const [x1b,y1b]=xy([f.bounds?f.bounds[0]:-2,-dy]);
+            const [x2b,y2b]=xy([f.bounds?f.bounds[1]:8,-dy]);
+            return `<line x1="${x1a}" y1="${y1a}" x2="${x2a}" y2="${y2a}" stroke="#ae7026" stroke-width="2.2" stroke-dasharray="5,3" opacity=".6"/>`
+                  +`<line x1="${x1b}" y1="${y1b}" x2="${x2b}" y2="${y2b}" stroke="#ae7026" stroke-width="2.2" stroke-dasharray="5,3" opacity=".6"/>`;
+          };
+          put(figure(dyn,f.edges||[],{...f,bounds:f.bounds,aux:f.aux||[],extra}));
+          $('readout').textContent=`P = (${x.toFixed(1)}, ${dy})\n到 AB 距离 = ${dist}\n轨迹：y = ${dy} 和 y = ${-dy}`;
+        });
+      } else if(lt==='angle_bisector'){
+        // O is vertex; P slides on the bisector ray
+        const O=ptArr[0],A=ptArr[1],B=ptArr[2],P=ptArr[3];
+        const angA=Math.atan2(A[1]-O[1],A[0]-O[0]);
+        const angB=Math.atan2(B[1]-O[1],B[0]-O[0]);
+        const bisAng=(angA+angB)/2;
+        const maxR=Math.min(Math.hypot(A[0]-O[0],A[1]-O[1]),Math.hypot(B[0]-O[0],B[1]-O[1]))*.85;
+        const curR0=Math.hypot(P[0]-O[0],P[1]-O[1]);
+        control('拖动 P 沿角平分线移动',.8,maxR,curR0||4,.1,r=>{
+          const curP=[O[0]+r*Math.cos(bisAng),O[1]+r*Math.sin(bisAng)];
+          // Distances to OA and OB (point-to-line distance)
+          const distToLine=(p,l1,l2)=>Math.abs((l2[0]-l1[0])*(l1[1]-p[1])-(l1[0]-p[0])*(l2[1]-l1[1]))/Math.hypot(l2[0]-l1[0],l2[1]-l1[1]);
+          const dA=distToLine(curP,O,A).toFixed(2);
+          const dB=distToLine(curP,O,B).toFixed(2);
+          const dyn={...f.points,P:[...curP,'P',8,-8]};
+          const extra=(xy)=>{
+            const [ox,oy]=xy(O);
+            const [ex,ey]=xy([O[0]+(maxR+1)*Math.cos(bisAng),O[1]+(maxR+1)*Math.sin(bisAng)]);
+            return `<line x1="${ox}" y1="${oy}" x2="${ex}" y2="${ey}" stroke="#ae7026" stroke-width="2.2" stroke-dasharray="5,3" opacity=".6"/>`;
+          };
+          put(figure(dyn,f.edges||[],{...f,bounds:f.bounds,aux:[...(f.aux||[]),['O','P']],extra}));
+          $('readout').textContent=`P = (${curP[0].toFixed(1)}, ${curP[1].toFixed(1)})\n到 OA 距离 = ${dA}\n到 OB 距离 = ${dB}\n${Math.abs(dA-dB)<.15?'✓ 到两边等距':'拖动中…'}`;
+        });
+      }
+      $('diagram-tools').innerHTML+=`<p class="small" style="margin-top:.5rem">橙色虚线 = 动点轨迹。拖动滑块观察 P 在轨迹上移动时的不变条件。</p>`;
+      return;
+    }
   }
   function polygonArea(points) {return Math.abs(points.reduce((s,p,i)=>{const n=points[(i+1)%points.length];return s+p[0]*n[1]-p[1]*n[0];},0))/2;}
 
 
   function renderSources() {
-    $('workspace').innerHTML=`<div class="workspace-head"><h2>${SOURCES.length} 张照片的整理情况</h2><p>按文件名中的 24–82 编号追溯</p></div><section class="card"><p>可辨题干按原条件整理；缺少前文或点位的照片会标出缺失项，明确补条件的题标为“同类重构”。原始照片保留在本机素材目录，网站的“原始错题”提供压缩图供核对；解析采用自绘 SVG 与文字说明。</p><div class="notice">重点纠错：照片 34 下题为 4a²/9，选 D；照片 30 下题按 A=(3,4)、B=(−1,0) 应有 E=(2−n,3−n)。照片 35 缺题干，未编入题库。照片 49 上题的常数为 9，积为 −8。照片 82 第 (3) 问按 E 的两段位置分类。</div><div class="table-wrap"><table><thead><tr><th>照片</th><th>状态</th><th>核对说明与采用情况</th></tr></thead><tbody>${SOURCES.map(([n,s,note])=>`<tr><td><a href="#originals/${n}" data-route="originals/${n}">${n}</a></td><td><span class="badge ${/缺失|部分/.test(s)?'warn':''}">${s}</span></td><td>${note}</td></tr>`).join('')}</tbody></table></div><p class="small" style="margin-top:1rem">旧版 HTML 仅参考学习交互；其高三题目与个人信息未迁入本网站。照片编号指文件名编号，并非原试卷题号。</p></section>`;wireRoutes($('workspace'));
+    $('workspace').innerHTML=`<div class="workspace-head"><h2>${SOURCES.length} 张照片的整理情况</h2><p>按文件名中的 24–89 编号追溯；新增照片按日期单独归档</p></div><section class="card"><p>可辨题干按原条件整理；缺少前文或点位的照片会标出缺失项，明确补条件的题标为“同类重构”。原始照片保留在本机素材目录，网站的“原始错题”提供压缩图供核对；解析采用自绘 SVG 与文字说明。</p><div class="notice">重点纠错：照片 34 下题为 4a²/9，选 D；照片 30 下题按 A=(3,4)、B=(−1,0) 应有 E=(2−n,3−n)。照片 35 缺题干，未编入题库。照片 49 上题的常数为 9，积为 −8。照片 82 第 (3) 问按 E 的两段位置分类。</div><div class="table-wrap"><table><thead><tr><th>照片</th><th>状态</th><th>核对说明与采用情况</th></tr></thead><tbody>${SOURCES.map(([n,s,note])=>`<tr><td><a href="#originals/${n}" data-route="originals/${n}">${n}</a></td><td><span class="badge ${/缺失|部分/.test(s)?'warn':''}">${s}</span></td><td>${note}</td></tr>`).join('')}</tbody></table></div><p class="small" style="margin-top:1rem">旧版 HTML 仅参考学习交互；其高三题目与个人信息未迁入本网站。照片编号指文件名编号，并非原试卷题号。</p></section>`;wireRoutes($('workspace'));
+  }
+
+  function renderDateBatches(){
+    const batches=DATE_BATCHES;
+    $('workspace').innerHTML=`<div class="workspace-head"><p class="eyebrow">按日期整理 · 武汉八年级</p><h2>错题复盘：从看见条件，到选对方法</h2><p>每次只精研一类关键方法：先复述题意、圈出线索，再解释为什么选这条路，最后做变式自检。</p></div>
+      ${batches.map(batch=>`<section class="card date-batch"><div class="badges"><span class="badge">${batch.date}</span><span class="badge">${batch.sheets.length} 组卷面</span></div><h2>${batch.title}</h2><p>这次新增题号：T10、T14、T15、T16、T22、T23、T24。多个卷面出现同题号，下面按卷面保留，不把它们误当成同一道题。</p>
+      <h3>一、原卷索引</h3><div class="date-sheet-grid">${batch.sheets.map(sheet=>`<article class="date-sheet"><h4>${sheet.name}</h4><p>题号：${sheet.questions.join('、')}</p><div class="date-photo-links">${sheet.photos.map(n=>`<a class="button-link" href="#originals/${n}" data-route="originals/${n}">查看原图 ${n}</a>`).join('')}</div></article>`).join('')}</div>
+      <h3>二、先练“读题—找线索—配方法”</h3><div class="date-method-grid">
+        <article class="date-method"><h4>折线最短：反射把两段变一段</h4><p><b>原题线索（T10）</b>：点 M、N 分别在两条射线上，目标是最小化 CM+MN；C 到一条边的夹角给出 10°，OC=20。</p><ol><li>审目标：两段相加，中间点 M 被限制在直线上。</li><li>找结构：M 在 OA 上，先把 C 关于 OA 对称到 C′。反射保长，所以 CM=C′M。</li><li>配方法：CM+MN=C′M+MN≥C′N。折线变成从 C′ 到 N 的一条线。</li><li>算最短：C′ 到 OB 的垂线段最短。由图中角度，∠C′OB=30°；在 30°直角三角形中，斜边 OC′=20，短直角边为一半，所以最短值为 10。垂足及交点满足射线条件。</li></ol><p class="mnemonic">口诀：两段折线先反射；端点连线作垂线；垂足落在范围，才是最短答案。</p><p><b>变式怎么想：</b>若 M 在另一条直线上，就改为对那条线反射；若垂足落在线段外，最小值改查端点，不能直接报垂距。</p></article>
+        <article class="date-method"><h4>等边条件中的最小值：先找隐藏相等</h4><p><b>原题线索（T15）</b>：∠B=60°，E 在 BC 射线上且 BE=5；D 在 BA 射线上，△DEF 为等边三角形，问 EF 的最小值及对应 BD。</p><ol><li>目标是 EF，但等边三角形给出 EF=ED。</li><li>于是变成：固定点 E 到射线 BA 上的点 D，求 ED 最小。</li><li>点到直线距离由垂线取得。E 到 BA 的垂足记 H，△BEH 是 30°、60°、90°直角三角形。</li><li>由 30°直角三角形的边长关系，BH=BE÷2=5/2；再由勾股定理，EH=√(5²−(5/2)²)=5√3/2。因此 BD=5/2，最小 EF=5√3/2。</li></ol><p class="mnemonic">口诀：先找相等换目标；点到直线，垂线最短；最后检查垂足在线段还是射线上。</p><p><b>迁移：</b>若 D 被限制在一条线段上，先作垂足；垂足在线段内取垂距，在线段外取离它最近的端点。</p></article>
+        <article class="date-method"><h4>60°与中点：旋转或向量做“搬运”</h4><p><b>原题线索（T23 的等边/中线变式）</b>：两个等边三角形相接；或等腰三角形中出现中线，并把中线延长一倍。目标出现垂直、等长或新三角形形状。</p><ol><li>看到等边三角形，马上标出 60°、三边相等；先找可旋转 60° 的点或线段。</li><li>看到“中线延长一倍”，把中点关系写成向量：若 D 是 AC 中点且 M 在射线 BD 上、BM=2BD，则 M=2D−B=A+C−B。</li><li>把每个新点都改写成原点坐标或向量，最后用点积判垂直：u·v=0。</li></ol><p class="worked-math">例：取顶角 120° 的等腰 △ABC，令 B=(−√3/2,0)、C=(√3/2,0)、A=(0,1/2)，D、E 分别为 AC、AB 中点；令 M 在 BD 延长线上且 BM=2BD，N 在 EC 延长线上且 EN=2EC。则 M=(√3,1/2)，N=(5√3/4,−1/4)。\nCM=(√3/2,1/2)，MN=(√3/4,−3/4)，CM·MN=3/8−3/8=0，因此 CM⊥MN。</p><p class="mnemonic">口诀：等边先盯六十度；中点延倍写向量；垂直就算点积，等长就比平方。</p><p>坐标法是检验关系的稳妥工具；能看出 60° 旋转时，先尝试几何构造，书写更短。坐标计算要回代检查点在线段还是延长线上。</p></article>
+        <article class="date-method"><h4>角平分线与垂线：把角关系变成距离</h4><p><b>原题线索（T14、T22、T23）</b>：角平分线、垂足、到两边距离、面积关系或“和/比不变”。</p><ol><li>圈出角平分线：线上点到角两边的垂直距离相等。</li><li>把“垂直”翻译成直角三角形；把“等距”翻译成两条高相等。</li><li>要比较面积时，优先统一底或高：S=底×高÷2。</li><li>证明角相等优先找三角形全等；出现 30°、60°、等边时再尝试旋转。</li></ol><p class="mnemonic">口诀：角平分线两边等距；面积比找同高；全等先对边角，垂线先认直角。</p><p>照片中的 T14/T22/T23 有若干字母和垂足标记需要放大原图辨认。涉及这些标记的结论先点“查看原图”，不凭模糊字形补题。</p></article>
+        <article class="date-method"><h4>动态几何与分类讨论：每动一步，条件要跟上</h4><p><b>原题线索（T16、T24）</b>：点沿射线运动、等边/等腰构造、旋转后出现新线段，或结论随位置变化。</p><ol><li>先画运动方向和范围：在线段、射线还是整条直线上？</li><li>每次构图写出不变量：旋转保长度与角度；等边给三边相等、角 60°。</li><li>把“点在某边/延长线”拆成不同位置，避免把图形位置当成已知。</li><li>猜结论后，用全等、角追、面积或坐标证明；最后检查退化位置和端点。</li></ol><p class="mnemonic">口诀：先定范围再动点；每步不变量写清楚；端点、内点、延长线，分完再证不漏项。</p></article>
+      </div>
+      <h3>三、做题时的固定四问</h3><ol class="date-checklist"><li><b>求什么？</b>把目标改写成长度、角、面积、最值或证明关系。</li><li><b>给了什么特殊词？</b>垂直→直角；角平分→等距；等边→60°；中线→中点；最小→垂线/反射；旋转→保距保角。</li><li><b>哪个方法能直接连接条件与目标？</b>说不出连接理由，就先别套公式。</li><li><b>条件范围满足吗？</b>垂足是否在线段/射线上？点是否在延长线？是否有两种位置？</li></ol>
+      <h3>四、少量高质量自测</h3><div class="date-practice"><p><b>练习 1｜反射变式：</b>固定点 P 到直线 l 的距离为 6，M 在 l 上，N 在另一条射线上。怎样判断 PM+MN 的最小值？先画反射点，再检查垂足和交点是否落在允许范围内。</p><p><b>练习 2｜等边最值：</b>把上一例的 BE 改为 8，∠B 仍为 60°。独立写出最小 EF 和 BD，并说明垂足为什么可取。</p><p><b>练习 3｜结构识别：</b>题目说 D 是 AC 中点，M 在 BD 延长线上且 BM=2BD。写出 M 与 A、B、C 的向量关系，再判断题目中的垂直关系可用什么检验。</p><p><b>练习 4｜变式口述：</b>给一张等边三角形旋转图，用一句话说明旋转中心、方向、角度，以及哪些长度/角度保持不变；再列出点在线段内与延长线上的两种情况。</p><p class="small">建议：每题先独立画图并写“线索→方法→理由”；隔一天重做练习 1、2，不看本页讲解。答案先口述或写在纸上，再回到原卷核对。</p></div>
+      <h3>五、逐张核对原卷</h3><div class="date-photo-grid">${batch.sheets.flatMap(sheet=>sheet.photos.map(n=>`<a class="date-photo" href="#originals/${n}" data-route="originals/${n}"><img loading="lazy" src="./originals/${n}.webp" alt="2026 年 12 月 12 日错题原卷照片 ${n}"><span>${sheet.name} · 原图 ${n}</span></a>`)).join('')}</div>
+      </section>`).join('')}`;
+    wireRoutes($('workspace'));
   }
 
   function methodRead(id){return ledger.events.some(e=>e.type==='method'&&e.qid==='module-'+id);}
@@ -483,7 +598,7 @@
   }
 
   const TOPICS=window.MATH_DATA.topics;
-  const TOPIC_SECTIONS=['start','original','examples','practice','assessment','exam','check'];
+  const TOPIC_SECTIONS=['match','start','original','examples','practice','assessment','exam','check'];
   const topicHref=(id,part='')=>`type/${id}${part?'/'+part:''}`;
   const findQuestion=id=>QS.find(q=>q.id===id);
   const questionType=q=>TOPICS.find(t=>t.id===q.topic);
@@ -555,11 +670,30 @@
       ${qLink(findQuestion(s.p),s.core?'基础已通过 · 重练':'做独立练习')}${qLink(findQuestion(s.t),s.transfer?'迁移已通过 · 重练':'换个问法试试')}</div>
       <p class="small">基础 ${s.core?'已独立通过':'待独立验证'} · 迁移 ${s.transfer?'已独立通过':'待独立验证'}</p></article>`).join('')}</div>`;
   }
+  function topicAnalysis(topic){
+    const guide=topic.regional_guidance;
+    const examQuestions=QS.filter(q=>q.topic===topic.id&&q.exam_verified);
+    const routes=topic.analysis_routes.map((route,index)=>{
+      const q=findQuestion(route.qid);
+      const provenance=q.photo
+        ? `${q.source_type==='同类重构'?'原图 '+q.photo+' 仅作题源参考；本题为同类重构':'错题照片 '+q.photo+' 对应整理题'}`
+        : `${q.source_type||'专题例题'} · 未附原始照片`;
+      return `<article class="match-route"><div class="match-route-head"><span>路线 ${String(index+1).padStart(2,'0')}</span><span>${esc(provenance)}</span></div><h4>要解决：${esc(route.target)}</h4><dl>
+        <dt>审题线索</dt><dd>${esc(route.clue)}</dd><dt>匹配方法</dt><dd>${esc(route.method)}</dd><dt>第一步写什么</dt><dd>${esc(route.first)}</dd><dt>防丢分检查</dt><dd>${esc(route.check)}</dd>
+      </dl><div class="compact-links">${qLink(q,'看本题完整题干与分步解析')}${q.photo?`<a href="#originals/${q.photo}" data-route="originals/${q.photo}">核对照片 ${q.photo}</a>`:''}</div></article>`;
+    }).join('');
+    return `<section class="card topic-analysis" id="topic-matching"><div class="section-heading"><div><p class="eyebrow">先审题，再选方法</p><h3>本类题的线索匹配卡</h3></div><span class="badge">${topic.analysis_routes.length} 条典型路线</span></div>
+      <ol class="read-checklist"><li><b>问什么</b><span>圈出最后要求：求值、证明、作图、判断存在，还是求范围。</span></li><li><b>给了什么</b><span>标条件词、点序、垂直/平分/旋转、范围、单位和边界。</span></li><li><b>看哪条线索</b><span>用下方路线卡匹配方法，只先写能由条件保证的第一步。</span></li><li><b>回题核验</b><span>答案代回原条件；检查定义域、点序、取等号条件和是否漏分类。</span></li></ol>
+      <div class="match-routes">${routes}</div>
+      <aside class="regional-guidance"><h4>武汉八年级：进度边界与本地真题对照</h4><p>${esc(guide.grade)}</p><p>${esc(guide.exam)}</p><p><b>已核对的本地公开考试题：</b> ${examQuestions.length?examQuestions.map(q=>`<span class="exam-match"><span class="badge">${esc(q.source_type)}</span>${qLink(q,q.title)}</span>`).join(' '):'当前有限的公开核对样本中暂无本类原题；这不代表本类不考，应按学校当前教学进度复习。'}</p><p class="small">对照范围含东湖高新区校内期末公开卷及一份有限公开预览，并非湖北省中考试题分布统计；打开真题训练可查看逐题来源和核对范围。参考依据：${guide.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`).join(' · ')} · <a href="#exams" data-route="exams">真题来源与范围说明</a></p></aside>
+    </section>`;
+  }
   function renderTopic(){
     const topic=TOPICS.find(t=>t.id===selectedTopic),{parts}=topicProgress(topic),d=topic.demo;
-    const lanes=[['start','入门与方法'],['original',`原始错题 ${topic.photos.length}`],['examples',`讲解例题 ${parts.examples.length}`],['practice',`专项训练 ${parts.practice.length}`],['assessment','小测与复测'],['exam',`真题与改编 ${parts.exam.length}`],['check','本类完成度']];
+    const lanes=[['match','审题与方法匹配'],['start','入门与方法'],['original',`原始错题 ${topic.photos.length}`],['examples',`讲解例题 ${parts.examples.length}`],['practice',`专项训练 ${parts.practice.length}`],['assessment','小测与复测'],['exam',`真题与改编 ${parts.exam.length}`],['check','本类完成度']];
     const methodGuide=topic.methods.length?`<details><summary>这类题还可以怎样做？</summary><div class="type-guide">${topic.methods.map(id=>`<article><h4>${esc(METHODS[id].headline)}</h4><p>${esc(METHODS[id].template)}</p><a href="#methods/${id}" data-route="methods/${id}">看识别信号、步骤和使用条件</a></article>`).join('')}</div></details>`:'';
     $('workspace').innerHTML=`<div class="lesson-context"><a href="#route" data-route="route">题型地图</a><span>/</span><span>${esc(topic.title)}</span></div><div class="workspace-head"><h2>${esc(topic.title)}</h2><p>${esc(topic.cue)}</p></div><nav class="section-nav type-section-nav" aria-label="本题型各环节">${lanes.map(([part,label])=>topicLink(topic.id,label,part)).join('')}</nav>
+    ${topicAnalysis(topic)}
     <section class="card" id="topic-start"><h3>先试一个小例子</h3><div class="type-demo"><p class="statement type-demo-prompt">${esc(d.text)}</p>${d.figure?`<div class="diagram">${figure(d.figure.points,d.figure.edges,d.figure)}</div>`:''}<div class="type-demo-instructions"><p class="small">${d.figure?'先指一指图里会用到的点或线。':'先圈出一个会用到的数或条件。'}想好一步后，再展开看理由。</p>${d.ways.map(([name,explanation])=>`<details><summary>${esc(name)}</summary><p>${esc(explanation)}</p></details>`).join('')}<button id="topic-demo-done">我能把这一步讲出来</button></div></div>${methodGuide}<div class="compact-links">${topic.photos.length?topicLink(topic.id,'找对应的原始错题','original'):''}${topicLink(topic.id,'接着看讲解例题','examples','button-link primary')}</div></section>
     <section class="card" id="topic-original"><h3>原始错题 · ${topic.photos.length} 张照片</h3><div class="compact-links">${topic.photos.map(n=>`<a href="#originals/${n}" data-route="originals/${n}">照片 ${n}</a>`).join('')||'<p class="small">这个题型已有入门例题和训练，个人错题照片还未收录。</p>'}</div></section>
     <section class="card" id="topic-examples"><h3>讲解例题 · ${parts.examples.length} 道</h3><p class="small">优先做本类必做题。先自己定出第一步，再展开分层提示。</p>${topicQuestionList(parts.examples,topic.examples)}</section>
